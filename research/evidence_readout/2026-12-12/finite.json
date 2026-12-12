@@ -1,0 +1,95 @@
+{
+  "noise": 0.5,
+  "prefix_counts_by_length": [
+    {
+      "period": 2,
+      "copies": 2,
+      "vocabulary": 2,
+      "possible": [
+        3,
+        9,
+        27,
+        81,
+        217,
+        593
+      ],
+      "impossible": [
+        0,
+        0,
+        0,
+        0,
+        26,
+        136
+      ]
+    },
+    {
+      "period": 2,
+      "copies": 3,
+      "vocabulary": 2,
+      "possible": [
+        3,
+        9,
+        27,
+        81,
+        217,
+        593,
+        1465
+      ],
+      "impossible": [
+        0,
+        0,
+        0,
+        0,
+        26,
+        136,
+        722
+      ]
+    },
+    {
+      "period": 1,
+      "copies": 2,
+      "vocabulary": 3,
+      "possible": [
+        4,
+        16,
+        52,
+        184
+      ],
+      "impossible": [
+        0,
+        0,
+        12,
+        72
+      ]
+    },
+    {
+      "period": 2,
+      "copies": 1,
+      "vocabulary": 2,
+      "possible": [
+        3,
+        9,
+        27,
+        81
+      ],
+      "impossible": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "final_motif_nll_nats": {
+    "period": 2,
+    "copies": 3,
+    "vocabulary": 2,
+    "length": 6,
+    "risks": {
+      "raw": 0.6485023955751561,
+      "divided": 0.5305424707969163,
+      "unknown": 0.5077263173445241,
+      "known": 0.49618308225935925
+    }
+  }
+}
