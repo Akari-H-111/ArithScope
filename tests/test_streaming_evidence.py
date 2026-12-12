@@ -44,6 +44,65 @@ class StreamingEvidenceTests(unittest.TestCase):
                     ref = torch.autograd.grad(expected, params, probe)
                     torch.testing.assert_close(got, ref, rtol=0, atol=atol)
 
+    def test_resumed_logits_and_gradients_against_explicit_causal_matrix(self):
+        stream = self.stream((25, 8, 6, 13, 1))
+        head = stream.head
+        n, cut = 97, 31
+        t = torch.arange(n)
+        top = POSITION_LIMIT - 1
+        p = torch.tensor([top, -top, top - 1, -top + 1, 0, -7, 0])[t % 7]
+        pos = torch.stack([p, p.flip(0), p.roll(3), -p, p * 0])
+        valid = torch.stack([t < 0, t < cut, t == n - 1, (t % 3 == 0) & (t != cut), t % 2 == 1])
+        tokens = torch.randint(7, pos.shape, generator=self.gen)
+        _, snapshot = stream.counts(tokens[:, :cut], pos[:, :cut], valid[:, :cut])
+        saved = snapshot.histogram.clone()
+        args = tokens[:, cut:], pos[:, cut:], valid[:, cut:]
+        counts, state = stream.counts(*args, state=snapshot)
+        logits, other = stream(*args, state=snapshot)
+        self.assertTrue(torch.equal(saved, snapshot.histogram))
+        self.assertTrue(torch.equal(state.histogram, other.histogram))
+        self.assertTrue(torch.equal(saved[:2], state.histogram[:2]))
+
+        delta = pos[:, cut:, None] - pos[:, None, :]
+        visible = (t[None, :] <= t[cut:, None]) & valid[:, None, :]
+        kernel = head.kernel
+        dense = sum(
+            beta * beta.new_tensor([float(k) for k in arith.kernel_table(m)])[delta % m]
+            for beta, m in zip(kernel.beta, kernel.orders)
+        )
+        expected = dense.masked_fill(~visible, 0) @ torch.nn.functional.one_hot(tokens, 7).double()
+        expected_logits = expected @ head.w_out.t()
+        torch.testing.assert_close(counts, expected, rtol=0, atol=1e-11)
+        torch.testing.assert_close(logits, expected_logits, rtol=0, atol=1e-11)
+        probe = torch.randn(logits.shape, dtype=logits.dtype, generator=self.gen)
+        params = kernel.beta, head.w_out
+        torch.testing.assert_close(
+            torch.autograd.grad(logits, params, probe),
+            torch.autograd.grad(expected_logits, params, probe),
+            rtol=0,
+            atol=1e-10,
+        )
+
+    def test_long_chunk_comb_and_exact_histogram(self):
+        stream = self.stream((1, 2, 4, 8))
+        t = torch.arange(32769)
+        pos = (POSITION_LIMIT - 1 - (t * 13 % 37)) * (1 - 2 * (t % 2))
+        tokens = (t % 7).unsqueeze(0)
+        valid = ((t % 11 < 4) & (t % 8 != 3)).unsqueeze(0)
+        with torch.no_grad():
+            stream.head.kernel.beta.copy_(torch.tensor([1, 1, 2, 4]))
+            counts, state = stream.counts(tokens, pos, valid)
+        votes = torch.nn.functional.one_hot(tokens, 7) * valid.unsqueeze(-1)
+        for r in range(8):
+            match = pos % 8 == r
+            expected = 8 * votes[:, match].cumsum(1)
+            self.assertTrue(torch.equal(counts[:, match], expected.double()))
+        bins = torch.cat([
+            torch.bincount(((pos % d) * 7 + tokens)[valid], minlength=d * 7).view(d, 7)
+            for d in state.divisors
+        ])
+        self.assertTrue(torch.equal(state.histogram[0], bins))
+
     def test_exact_integer_oracle_extreme_positions_and_masked_queries(self):
         top = POSITION_LIMIT - 1
         pos = torch.tensor([top, -top, top, top - 1, -top + 1, 0, -top, 0, 0])

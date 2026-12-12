@@ -31,3 +31,7 @@ questions, and exact commands.
   - natural-language claims
   - calibration or e-value claims
 - **External actions.** The repository owner chose the MIT License and public release (2026-10-14). Do not change the license, publish elsewhere, or create repositories without explicit authorization from the repository owner.
+
+## Google Colab
+
+Every research round, including each related subproject, must consider Google Colab. If the `$colab-gpu` skill is available, use it to compare Colab with local compute. Using Colab is optional. Considering it is required. Record the environment that you chose and the reason. State the hardware and backend that actually ran the work, not the ones that you requested. Keep results reproducible. Follow the budget and data controls. Keep grants and personal information out of tracked files.

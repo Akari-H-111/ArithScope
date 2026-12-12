@@ -17,6 +17,25 @@ class EvidenceState:
     histogram: torch.Tensor  # [batch, sum(divisors), vocab_in], int64
 
 
+def _prefix_hits(hist: torch.Tensor, bins: torch.Tensor, tokens: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+    batch, n = tokens.shape
+    vocab = hist.size(2)
+    # Stable ties keep keys and queries in causal order within each residue.
+    sorted_bins, order = bins.sort(dim=1, stable=True)
+    prefix = tokens.new_zeros(batch, n + 1, vocab)
+    prefix[:, 1:].scatter_(2, tokens.gather(1, order).unsqueeze(-1), valid.gather(1, order).unsqueeze(-1))
+    prefix.cumsum_(1)
+
+    # Subtract the exclusive prefix at the first occurrence of each residue.
+    first = torch.searchsorted(sorted_bins, sorted_bins)
+    local = prefix[:, 1:]
+    local.sub_(prefix.gather(1, first.unsqueeze(-1).expand_as(local)))
+    hits = hist.gather(1, bins.unsqueeze(-1).expand_as(local))
+    hits.scatter_add_(1, order.unsqueeze(-1).expand_as(local), local)
+    hist.flatten(1).scatter_add_(1, bins * vocab + tokens, valid)
+    return hits
+
+
 class StreamingEvidence(nn.Module):
     """Wrap an arithmetic EvidenceHead. Each call returns (chunk output, new state)."""
 
@@ -78,17 +97,15 @@ class StreamingEvidence(nn.Module):
         # Project beta once per chunk. Integer bins stay independent of the current parameters.
         beta = self.head.kernel.beta
         weights = (beta.double() / self.phi) @ self.transform.double()
-        flat = hist.flatten(1)
         pos = positions.long().expand(batch, n)
-        rows = []
-        for i in range(n):
-            bins = self.starts + pos[:, i, None] % self.moduli
-            indices = bins * vocab + tokens[:, i, None]
-            flat.scatter_add_(1, indices, valid[:, i, None].expand_as(indices))
-            hits = hist.gather(1, bins.unsqueeze(-1).expand(-1, -1, vocab))
-            rows.append((weights @ hits.double()).to(beta.dtype))
-        counts = torch.stack(rows, dim=1) if rows else beta.new_empty(batch, 0, vocab)
-        return counts, EvidenceState(self.divisors, hist)
+        if not n:
+            return beta.new_empty(batch, 0, vocab), EvidenceState(self.divisors, hist)
+        counts = weights.new_zeros(batch, n, vocab)
+        for k, d in enumerate(self.divisors):
+            bins = self.starts[k] + pos.remainder(d)
+            hits = _prefix_hits(hist, bins, tokens, valid)
+            counts.add_(weights[k] * hits.double())
+        return counts.to(beta.dtype), EvidenceState(self.divisors, hist)
 
     def forward(
         self,
