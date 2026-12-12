@@ -1,0 +1,238 @@
+{
+  "suite": "mps_evidence_20261213",
+  "started_utc": "2026-12-12T22:03:49.746833+00:00",
+  "backend": "mps",
+  "mps_built": true,
+  "mps_available": true,
+  "torch": "2.14.1",
+  "macos": "27.2.1",
+  "machine": "arm64",
+  "hardware": "Apple M2",
+  "timing_classification": "diagnostic",
+  "sha256": {
+    "research/mps_evidence_20261213/protocol.json": "dacdbf5a772155d4c8e9fd001aab869101a4d43fdba7addc4f22fa137eca33be",
+    "research/mps_evidence_20261213/bench_mps.py": "a0bddd5b290e1624085aeff927a4910b8ef88d0abc3df6086c2a714a3493b8e7",
+    "arithscope/__init__.py": "8e3fd1487e6811321f717f264965391283a63af12e232980bb767d17e2c0fa54",
+    "arithscope/arith.py": "02fd357820b7d516eddc612fa97e4de6935bbcde1f9f8895292a85badc8b3ac6",
+    "arithscope/bias.py": "3a6875dee41739f9bf3e34e28e6f5247ea5899dd22bcb63f3d87c0ceb9211b54",
+    "arithscope/evidence.py": "7f850d9205d8097e9a96f10706c7d84998d03dcc63789cc9dc73054680f01d11",
+    "experiments/streaming_evidence.py": "8fe9fefaa778c72e6fb971f2473165aa6dea49c25d23901564e3729f29fef0de"
+  },
+  "rows": [
+    {
+      "n": 128,
+      "parity": {
+        "cpu_stream_vs_cpu_dense": 4.440892098500626e-16,
+        "mps_dense_vs_cpu_dense": 2.781550088037932e-07,
+        "mps_stream_vs_cpu_dense": 9.536743172944284e-08,
+        "mps_stream_vs_mps_dense": 2.384185791015625e-07,
+        "mps_resumed_vs_mps_dense": 2.384185791015625e-07,
+        "mps_resumed_vs_mps_stream": 0.0,
+        "histograms_exact": true,
+        "snapshot_unchanged": true
+      },
+      "samples_ms": {
+        "dense": [
+          1.852834,
+          1.868084,
+          1.636292,
+          1.615166,
+          1.613041,
+          1.609333
+        ],
+        "stream": [
+          4.266708,
+          4.223,
+          3.332333,
+          3.276917,
+          3.302916,
+          3.345875
+        ]
+      },
+      "median_ms": {
+        "dense": 1.6257290000000002,
+        "stream": 3.339104
+      }
+    },
+    {
+      "n": 512,
+      "parity": {
+        "cpu_stream_vs_cpu_dense": 2.220446049250313e-15,
+        "mps_dense_vs_cpu_dense": 8.583068848988518e-07,
+        "mps_stream_vs_cpu_dense": 3.1789143850602386e-07,
+        "mps_stream_vs_mps_dense": 9.5367431640625e-07,
+        "mps_resumed_vs_mps_dense": 9.5367431640625e-07,
+        "mps_resumed_vs_mps_stream": 0.0,
+        "histograms_exact": true,
+        "snapshot_unchanged": true
+      },
+      "samples_ms": {
+        "dense": [
+          1.89625,
+          1.732333,
+          1.786875,
+          1.872083,
+          1.595458,
+          1.843583
+        ],
+        "stream": [
+          3.549458,
+          3.583,
+          3.496292,
+          3.698334,
+          3.486416,
+          3.517875
+        ]
+      },
+      "median_ms": {
+        "dense": 1.815229,
+        "stream": 3.5336665
+      }
+    },
+    {
+      "n": 1024,
+      "parity": {
+        "cpu_stream_vs_cpu_dense": 4.440892098500626e-15,
+        "mps_dense_vs_cpu_dense": 3.2424926770246998e-06,
+        "mps_stream_vs_cpu_dense": 5.722045886003002e-07,
+        "mps_stream_vs_mps_dense": 3.814697265625e-06,
+        "mps_resumed_vs_mps_dense": 3.814697265625e-06,
+        "mps_resumed_vs_mps_stream": 0.0,
+        "histograms_exact": true,
+        "snapshot_unchanged": true
+      },
+      "samples_ms": {
+        "dense": [
+          3.036542,
+          3.041584,
+          3.000625,
+          3.088375,
+          3.0655,
+          3.035083
+        ],
+        "stream": [
+          4.743375,
+          4.555417,
+          4.75875,
+          4.696416,
+          4.611958,
+          4.67
+        ]
+      },
+      "median_ms": {
+        "dense": 3.0390629999999996,
+        "stream": 4.6832080000000005
+      }
+    },
+    {
+      "n": 2048,
+      "parity": {
+        "cpu_stream_vs_cpu_dense": 5.329070518200751e-15,
+        "mps_dense_vs_cpu_dense": 9.504954021188894e-06,
+        "mps_stream_vs_cpu_dense": 1.144409182529671e-06,
+        "mps_stream_vs_mps_dense": 1.0013580322265625e-05,
+        "mps_resumed_vs_mps_dense": 1.0013580322265625e-05,
+        "mps_resumed_vs_mps_stream": 0.0,
+        "histograms_exact": true,
+        "snapshot_unchanged": true
+      },
+      "samples_ms": {
+        "dense": [
+          6.801542,
+          6.911125,
+          6.824417,
+          6.942084,
+          6.966083,
+          6.866708
+        ],
+        "stream": [
+          5.647083,
+          5.556167,
+          5.689667,
+          5.733292,
+          5.533584,
+          5.565375
+        ]
+      },
+      "median_ms": {
+        "dense": 6.8889165000000006,
+        "stream": 5.606229000000001
+      }
+    }
+  ],
+  "stage": "complete",
+  "cpu_threads": 1,
+  "cpu_interop_threads": 1,
+  "implementations": {
+    "dense": "EvidenceHead with FP32 buffer transfer",
+    "streaming": "MPSStreamingEvidence with FP32 projection and accumulation",
+    "prefix": "repository_prefix_hits",
+    "histogram_dtype": "int64"
+  },
+  "compatibility_probes": {
+    "unmodified_dense_transfer": "Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.",
+    "unmodified_stream_forward": "Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead."
+  },
+  "processes_before_timing": [
+    {
+      "cpu_pct": 66.0
+    },
+    {
+      "cpu_pct": 55.8
+    },
+    {
+      "cpu_pct": 31.4
+    },
+    {
+      "cpu_pct": 19.8
+    },
+    {
+      "cpu_pct": 13.9
+    },
+    {
+      "cpu_pct": 8.0
+    },
+    {
+      "cpu_pct": 3.8
+    },
+    {
+      "cpu_pct": 3.3
+    }
+  ],
+  "first_arm": [
+    "dense",
+    "stream",
+    "dense",
+    "stream",
+    "dense",
+    "stream"
+  ],
+  "processes_after_timing": [
+    {
+      "cpu_pct": 56.3
+    },
+    {
+      "cpu_pct": 28.9
+    },
+    {
+      "cpu_pct": 24.1
+    },
+    {
+      "cpu_pct": 20.9
+    },
+    {
+      "cpu_pct": 12.4
+    },
+    {
+      "cpu_pct": 8.4
+    },
+    {
+      "cpu_pct": 2.6
+    },
+    {
+      "cpu_pct": 2.6
+    }
+  ],
+  "wall_s": 1.9374406669812743,
+  "private_raw_sha256": "a93945b8313046031daa058c668c844b1b15f2c2f18c709b91526777f371d833"
+}
