@@ -1,0 +1,11 @@
+{
+  "source": "Transcribed EVIDENCE_PASS output from a Colab session on 2026-12-13",
+  "revision": "838d2e59c3303f8a006f4f241b1e654c0bfc2dae",
+  "device": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "error": 1.0658141036401503e-14,
+  "gradient_errors": [7.549516567451064e-15, 3.552713678800501e-15],
+  "snapshot_bytes": 17408,
+  "exact_tokens": 131073,
+  "comb_bytes": 840
+}
