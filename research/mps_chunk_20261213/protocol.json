@@ -1,0 +1,51 @@
+{
+  "suite": "mps_chunk_20261213",
+  "status": "local_exploratory",
+  "prior_suite": "mps_evidence_20261213",
+  "compute": {
+    "selected": "local Apple M2 PyTorch MPS",
+    "colab_considered": true,
+    "colab_backend": "CUDA",
+    "selection_reason": "MPS backend parity",
+    "cpu_threads": 1,
+    "mps_cpu_fallback": false,
+    "mps_fast_math": false
+  },
+  "inputs": {
+    "batch": 2,
+    "vocab": 8,
+    "orders": [1, 4, 6, 8, 9, 12, 13, 16],
+    "beta_numerators": [2, -3, 4, -1, 1, 3, -2, 5],
+    "beta_denominator": 16,
+    "output_projection": "identity",
+    "seed_base": 29213,
+    "masked_prefix": 8,
+    "mask_keep_threshold": 0.25,
+    "irregular_cycle": [1, 7, 2, 19, 3, 32, 11],
+    "cases": [
+      {"length": 31, "positions": "shared_repeated", "chunk_sizes": [1, 5, 16]},
+      {"length": 129, "positions": "batched_repeated", "chunk_sizes": [3, 17, 32]},
+      {"length": 513, "positions": "batched_sparse_int64", "chunk_sizes": [19, 64, 127]}
+    ]
+  },
+  "implementations": {
+    "cpu": ["EvidenceHead FP64", "StreamingEvidence FP64"],
+    "mps": ["EvidenceHead FP32", "prior MPSStreamingEvidence FP32"],
+    "mps_prefix": "repository _prefix_hits",
+    "histogram_reference": "Python integer accumulation by batch, divisor, residue and token",
+    "mode": "inference"
+  },
+  "checks": {
+    "cpu_atol": 1e-10,
+    "cpu_rtol": 0,
+    "mps_atol": 1e-5,
+    "mps_rtol": 1e-5,
+    "mps_references": ["CPU dense", "MPS full dense", "MPS full streaming"],
+    "histograms": "exact at every endpoint",
+    "snapshot_immutability": "exact after all subsequent chunks",
+    "masked_prefix_zero": "exact",
+    "masked_token_perturbation": "exact over all queries, irregular and full MPS",
+    "causal_perturbation": "exact prefix under suffix token, position and mask changes, irregular and full MPS",
+    "empty_resume": "compatibility probe with an existing state and zero new tokens"
+  }
+}

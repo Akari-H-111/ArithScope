@@ -466,3 +466,19 @@ python research/mps_evidence_20261213/report.py /tmp/arithscope-mps-new.json
 ```
 
 The local checkout had an untracked duplicate test that failed before and after the pilot. A tracked-only copy passed the suite with one skip. The system Python was too old for the oracle. We used Python 3.14 for the standard library tests and the arithscope environment for PyTorch.
+
+## MPS chunk boundaries and empty continuation · 2026-12-13
+
+The [exploratory protocol](../research/mps_chunk_20261213/protocol.json) used the previous Apple M2 adapter with CPU fallback and fast math disabled. With PyTorch 2.14.1, all 12 nonempty schedules at lengths 31, 129 and 513 matched full streaming output bitwise. All 338 histograms matched the integer reference and 317 saved states were unchanged. The [original report](../research/mps_chunk_20261213/results.json) retains the three failed empty continuations. The old adapter attempted a token range check on an empty tensor.
+
+The separate [repair](../research/mps_resume_20261213/resume.py) validates inputs and returns an empty output with a fresh or cloned histogram. For each fixture the [follow-up](../research/mps_resume_20261213/results.json) inserted an empty chunk at the start, midpoint and end. Outputs and final histograms matched the uninterrupted reference. Two invalid inputs per length were rejected. Both studies target MPS. Colab CUDA would test a different backend. No production implementation or confirmatory suite changed.
+
+Run from the repository root on MPS. The original probe records failures as data. Check the JSON as well as the exit status.
+
+```sh
+export PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_FAST_MATH=0
+python -B -m research.mps_chunk_20261213.check_chunks
+python -B -m research.mps_resume_20261213.check
+```
+
+The full local test run still picks up an untracked duplicate attention test that failed before these changes. The tracked-only suite passed before and after with 175 passes and one skip. Lint passed.

@@ -1,0 +1,706 @@
+{
+  "suite": "mps_chunk_20261213",
+  "hardware": "Apple M2",
+  "torch": "2.14.1",
+  "backend": "mps",
+  "divisors": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    12,
+    13,
+    16
+  ],
+  "rows": [
+    {
+      "length": 31,
+      "positions": "shared_repeated",
+      "cpu_stream_vs_dense": {
+        "pass": true,
+        "max_abs": 2.220446049250313e-16,
+        "mismatched_values": 0
+      },
+      "cpu_histogram_exact": true,
+      "mps_full": {
+        "histograms_exact": 1,
+        "histograms_checked": 1,
+        "snapshots_unchanged": 0,
+        "snapshots_checked": 0,
+        "dense_vs_cpu": {
+          "pass": true,
+          "max_abs": 1.1920928977282585e-07,
+          "mismatched_values": 0
+        },
+        "stream_vs_cpu": {
+          "pass": true,
+          "max_abs": 9.934107469966591e-08,
+          "mismatched_values": 0
+        },
+        "stream_vs_dense": {
+          "pass": true,
+          "max_abs": 1.1920928955078125e-07,
+          "mismatched_values": 0
+        }
+      },
+      "empty_resume": {
+        "pass": false,
+        "error": "ValueError"
+      },
+      "chunks": {
+        "1": {
+          "histograms_exact": 31,
+          "histograms_checked": 31,
+          "snapshots_unchanged": 30,
+          "snapshots_checked": 30,
+          "endpoints": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 9.934107469966591e-08,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.1920928955078125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "5": {
+          "histograms_exact": 7,
+          "histograms_checked": 7,
+          "snapshots_unchanged": 6,
+          "snapshots_checked": 6,
+          "endpoints": [
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            31
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 9.934107469966591e-08,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.1920928955078125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "16": {
+          "histograms_exact": 2,
+          "histograms_checked": 2,
+          "snapshots_unchanged": 1,
+          "snapshots_checked": 1,
+          "endpoints": [
+            16,
+            31
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 9.934107469966591e-08,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.1920928955078125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "irregular": {
+          "histograms_exact": 5,
+          "histograms_checked": 5,
+          "snapshots_unchanged": 4,
+          "snapshots_checked": 4,
+          "endpoints": [
+            1,
+            8,
+            10,
+            29,
+            31
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 9.934107469966591e-08,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.1920928955078125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        }
+      },
+      "causal_cut": 15,
+      "perturbations": {
+        "masked_token": {
+          "histograms_exact": 5,
+          "histograms_checked": 5,
+          "snapshots_unchanged": 4,
+          "snapshots_checked": 4,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        },
+        "future_suffix": {
+          "histograms_exact": 5,
+          "histograms_checked": 5,
+          "snapshots_unchanged": 4,
+          "snapshots_checked": 4,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        }
+      },
+      "execution": {
+        "pass": true
+      }
+    },
+    {
+      "length": 129,
+      "positions": "batched_repeated",
+      "cpu_stream_vs_dense": {
+        "pass": true,
+        "max_abs": 1.7763568394002505e-15,
+        "mismatched_values": 0
+      },
+      "cpu_histogram_exact": true,
+      "mps_full": {
+        "histograms_exact": 1,
+        "histograms_checked": 1,
+        "snapshots_unchanged": 0,
+        "snapshots_checked": 0,
+        "dense_vs_cpu": {
+          "pass": true,
+          "max_abs": 3.9736429924275285e-07,
+          "mismatched_values": 0
+        },
+        "stream_vs_cpu": {
+          "pass": true,
+          "max_abs": 3.9736429835457443e-07,
+          "mismatched_values": 0
+        },
+        "stream_vs_dense": {
+          "pass": true,
+          "max_abs": 4.76837158203125e-07,
+          "mismatched_values": 0
+        }
+      },
+      "empty_resume": {
+        "pass": false,
+        "error": "ValueError"
+      },
+      "chunks": {
+        "3": {
+          "histograms_exact": 43,
+          "histograms_checked": 43,
+          "snapshots_unchanged": 42,
+          "snapshots_checked": 42,
+          "endpoints": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24,
+            27,
+            30,
+            33,
+            36,
+            39,
+            42,
+            45,
+            48,
+            51,
+            54,
+            57,
+            60,
+            63,
+            66,
+            69,
+            72,
+            75,
+            78,
+            81,
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108,
+            111,
+            114,
+            117,
+            120,
+            123,
+            126,
+            129
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 3.9736429835457443e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 4.76837158203125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "17": {
+          "histograms_exact": 8,
+          "histograms_checked": 8,
+          "snapshots_unchanged": 7,
+          "snapshots_checked": 7,
+          "endpoints": [
+            17,
+            34,
+            51,
+            68,
+            85,
+            102,
+            119,
+            129
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 3.9736429835457443e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 4.76837158203125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "32": {
+          "histograms_exact": 5,
+          "histograms_checked": 5,
+          "snapshots_unchanged": 4,
+          "snapshots_checked": 4,
+          "endpoints": [
+            32,
+            64,
+            96,
+            128,
+            129
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 3.9736429835457443e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 4.76837158203125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "irregular": {
+          "histograms_exact": 13,
+          "histograms_checked": 13,
+          "snapshots_unchanged": 12,
+          "snapshots_checked": 12,
+          "endpoints": [
+            1,
+            8,
+            10,
+            29,
+            32,
+            64,
+            75,
+            76,
+            83,
+            85,
+            104,
+            107,
+            129
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 3.9736429835457443e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 4.76837158203125e-07,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        }
+      },
+      "causal_cut": 64,
+      "perturbations": {
+        "masked_token": {
+          "histograms_exact": 13,
+          "histograms_checked": 13,
+          "snapshots_unchanged": 12,
+          "snapshots_checked": 12,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        },
+        "future_suffix": {
+          "histograms_exact": 13,
+          "histograms_checked": 13,
+          "snapshots_unchanged": 12,
+          "snapshots_checked": 12,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        }
+      },
+      "execution": {
+        "pass": true
+      }
+    },
+    {
+      "length": 513,
+      "positions": "batched_sparse_int64",
+      "cpu_stream_vs_dense": {
+        "pass": true,
+        "max_abs": 7.105427357601002e-15,
+        "mismatched_values": 0
+      },
+      "cpu_histogram_exact": true,
+      "mps_full": {
+        "histograms_exact": 1,
+        "histograms_checked": 1,
+        "snapshots_unchanged": 0,
+        "snapshots_checked": 0,
+        "dense_vs_cpu": {
+          "pass": true,
+          "max_abs": 1.271565759353166e-06,
+          "mismatched_values": 0
+        },
+        "stream_vs_cpu": {
+          "pass": true,
+          "max_abs": 1.5894571987473682e-06,
+          "mismatched_values": 0
+        },
+        "stream_vs_dense": {
+          "pass": true,
+          "max_abs": 1.9073486328125e-06,
+          "mismatched_values": 0
+        }
+      },
+      "empty_resume": {
+        "pass": false,
+        "error": "ValueError"
+      },
+      "chunks": {
+        "19": {
+          "histograms_exact": 27,
+          "histograms_checked": 27,
+          "snapshots_unchanged": 26,
+          "snapshots_checked": 26,
+          "endpoints": [
+            19,
+            38,
+            57,
+            76,
+            95,
+            114,
+            133,
+            152,
+            171,
+            190,
+            209,
+            228,
+            247,
+            266,
+            285,
+            304,
+            323,
+            342,
+            361,
+            380,
+            399,
+            418,
+            437,
+            456,
+            475,
+            494,
+            513
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 1.5894571987473682e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.9073486328125e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "64": {
+          "histograms_exact": 9,
+          "histograms_checked": 9,
+          "snapshots_unchanged": 8,
+          "snapshots_checked": 8,
+          "endpoints": [
+            64,
+            128,
+            192,
+            256,
+            320,
+            384,
+            448,
+            512,
+            513
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 1.5894571987473682e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.9073486328125e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "127": {
+          "histograms_exact": 5,
+          "histograms_checked": 5,
+          "snapshots_unchanged": 4,
+          "snapshots_checked": 4,
+          "endpoints": [
+            127,
+            254,
+            381,
+            508,
+            513
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 1.5894571987473682e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.9073486328125e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        },
+        "irregular": {
+          "histograms_exact": 48,
+          "histograms_checked": 48,
+          "snapshots_unchanged": 47,
+          "snapshots_checked": 47,
+          "endpoints": [
+            1,
+            8,
+            10,
+            29,
+            32,
+            64,
+            75,
+            76,
+            83,
+            85,
+            104,
+            107,
+            139,
+            150,
+            151,
+            158,
+            160,
+            179,
+            182,
+            214,
+            225,
+            226,
+            233,
+            235,
+            254,
+            257,
+            289,
+            300,
+            301,
+            308,
+            310,
+            329,
+            332,
+            364,
+            375,
+            376,
+            383,
+            385,
+            404,
+            407,
+            439,
+            450,
+            451,
+            458,
+            460,
+            479,
+            482,
+            513
+          ],
+          "vs_cpu": {
+            "pass": true,
+            "max_abs": 1.5894571987473682e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_dense": {
+            "pass": true,
+            "max_abs": 1.9073486328125e-06,
+            "mismatched_values": 0
+          },
+          "vs_mps_stream": {
+            "pass": true,
+            "max_abs": 0.0,
+            "mismatched_values": 0
+          },
+          "bitwise_full_stream": true,
+          "masked_prefix_zero": true
+        }
+      },
+      "causal_cut": 256,
+      "perturbations": {
+        "masked_token": {
+          "histograms_exact": 48,
+          "histograms_checked": 48,
+          "snapshots_unchanged": 47,
+          "snapshots_checked": 47,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        },
+        "future_suffix": {
+          "histograms_exact": 48,
+          "histograms_checked": 48,
+          "snapshots_unchanged": 47,
+          "snapshots_checked": 47,
+          "irregular_exact": true,
+          "full_stream_exact": true,
+          "full_dense_exact": true
+        }
+      },
+      "execution": {
+        "pass": true
+      }
+    }
+  ]
+}

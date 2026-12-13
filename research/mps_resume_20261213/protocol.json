@@ -1,0 +1,6 @@
+{
+ "stage":"post hoc repair of empty chunk failures in mps_chunk_20261213; old results preserved",
+ "backend":"Local Apple M2 MPS with CPU fallback and fast math disabled. Colab cannot test Metal. One CPU thread. No timing.",
+ "cases":"Reuse the three input fixtures and weights of mps_chunk_20261213. Insert empty chunks at the beginning, middle and end. Include invalid state and position probes.",
+ "gate":"Require exact full-stream outputs and histogram equality at resumption, no aliasing of input snapshot, correct empty shape and rejection of invalid state and positions. No changes to production or to old studies."
+}
