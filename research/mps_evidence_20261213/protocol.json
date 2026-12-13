@@ -1,0 +1,56 @@
+{
+  "suite": "mps_evidence_20261213",
+  "status": "local_exploratory",
+  "compute": {
+    "selected": "local Apple M2 PyTorch MPS",
+    "selection_reason": "target_backend_is_mps",
+    "colab_considered": true,
+    "colab_accelerator": "NVIDIA CUDA",
+    "colab_selected": false,
+    "uploads": false,
+    "cpu_threads": 1,
+    "mps_cpu_fallback": false,
+    "mps_fast_math": false,
+    "wall_limit_seconds": 90
+  },
+  "inputs": {
+    "lengths": [128, 512, 1024, 2048],
+    "batch": 1,
+    "vocab": 16,
+    "orders": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "seed_plus_length": 13131,
+    "positions": "permuted_arange",
+    "mask_keep_threshold": 0.2,
+    "output_projection": "identity",
+    "beta": "uniform",
+    "dtype": "float32",
+    "mode": "inference"
+  },
+  "implementations": {
+    "dense": "EvidenceHead with residue table cast to FP32 before MPS transfer",
+    "streaming": "StreamingEvidence divisor layout and prefix algorithm with FP32 weight projection and accumulation",
+    "streaming_prefix_preference": ["repository_prefix_hits", "segmented_prefix_cummax", "segmented_prefix_binary_search"],
+    "compatibility_prefix_integer_buffers": "int32 counts; int64 bins and positions",
+    "streaming_call": "one full sequence with fresh state",
+    "reference": "repository CPU float64 dense and streaming",
+    "additional_stream_check": "two chunks split at floor(N/2), verify final histogram and unchanged input snapshot"
+  },
+  "parity": {
+    "before_timing": "all lengths",
+    "reference_atol": 1e-10,
+    "reference_rtol": 0,
+    "mps_atol": 1e-5,
+    "mps_rtol": 1e-5,
+    "stop_on_failure": true
+  },
+  "timing": {
+    "classification": "diagnostic",
+    "warmups_per_arm": 2,
+    "alternating_pairs": 6,
+    "first_arm": "dense",
+    "clock": "perf_counter_ns",
+    "synchronization": "torch.mps.synchronize_before_and_after_each_call",
+    "peak_memory": false,
+    "concurrent_process_check": "ps_cpu_snapshot_before_and_after_timing"
+  }
+}
