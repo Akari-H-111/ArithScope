@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{12364C}
+\definecolor{teal}{HTML}{006555}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Sharp recovery of normalized attention from arithmetic moments}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\textsf{\small\color{teal}ARITHSCOPE \quad / \quad RESEARCH DRAFT}}
+\rhead{\textsf{\small\color{ink}15 DECEMBER 2026}}
+\lfoot{\textsf{\small\color{ink}Arithmetic moments and optimal recovery}}
+\rfoot{\textsf{\small\color{ink}\thepage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\section*{\sffamily\color{ink}#1}}
+\newcommand{\subh}[1]{\par\medskip{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+Sharp recovery of normalized attention\\from arithmetic moments\par}
+\vspace{2mm}
+{\large\color{teal}A minimax decoder, a ten-key obstruction and integer state bounds\par}
+\subh{Abstract}
+A streaming algorithm stores the mass and the weighted value of past keys in each residue class of several periods. What can it recover after the positional weights pass through an exponential? We prove that the smallest worst-case error over all decoders equals a relative uniform approximation error. Scaling a ratio of two linear readouts attains the optimum. For the first sixteen orders with uniform positive gain, ten keys suffice to force an absolute error of $0.06274760242515458$ to the precision shown. We certify a matching upper bound and find the first symmetric and one-sided windows that attain this error. We also determine the minimum average number of counter updates at minimum linear width for divisor-closed banks, and the exact amount of state needed for modular answers.
+
+\sect{1 \quad What the decoder sees}
+On a finite set of sites, let $F_i>0$ be fixed. A history assigns masses $w_i\ge0$, with $\sum_i w_i>0$, and values $v_i$ in the unit ball of a nonzero finite-dimensional real normed space. Repeated keys at a site combine by mass-weighted averaging. A fixed real matrix $A$ with $\ind\in\row A$ supplies two observations. We seek the target
+\[
+       Aw,\qquad A(wv)
+       \qquad\longmapsto\qquad
+       T_F(w,v)=\frac{\sum_i F_i w_i v_i}{\sum_i F_iw_i}.
+\]
+The matrix acts separately on each value coordinate. The decoder knows $F$ and $A$ and may be nonlinear. A single causal prefix fits this model. A mask gives zero mass. A different query may use a different $F$ in the same approximation space.
+
+\begin{thm}[Optimal recovery]\label{th:main}
+Write $e=\min_{G\in\row A}\max_i |G_i/F_i-1|$. Then
+\[
+\inf_\Phi\sup_{w,v}\|\Phi(Aw,A(wv))-T_F(w,v)\|
+=e=\max_{0\ne\lambda\in\ker A}
+\frac{|F\cdot\lambda|}{F\cdot|\lambda|}.
+\]
+The empty maximum is zero. For any minimizing $G$, the decoder $(1-e^2)T_G$ attains the infimum.
+\end{thm}
+The factor $1-e^2$ trades exact reproduction of nonzero constant values for a smaller worst-case error. The result assumes exact observations. Reusing them for new arbitrary per-key content scores would require recomputing the moments. Section 7 explains a case in which reuse is possible.
+
+\subh{What changes after exponentiation}
+Each normalized Ramanujan sum $K_m$ averages the primitive characters of order $m$. With nonnegative gains $r_m$, $\exp(\sum_m r_m(K_m-1))$ is the characteristic function of independent uniform primitive jumps with Poisson counts of means $r_m$. Active jumps generate the frequency group of order $\lcm\{m:r_m>0\}$. Every finite jump pattern has positive probability. Thus the circulant in Section 3 goes from rank 80 to 720720. Rank alone gives no quantitative approximation error.
+\newpage
+
+\sect{2 \quad Why the scaled ratio is optimal}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $D_F=\operatorname{diag}(F)$. The distance in $\ell_\infty$ from $\ind$ to the range of $D_F^{-1} A^\top$ equals
+\[
+  \max_{\|\mu\|_1\le1,\;AD_F^{-1}\mu=0}\ind^\top\mu
+\]
+by finite-dimensional linear programming duality. Substitution of $\mu=D_F\lambda$ gives the second equality. A positive constant no larger than $\min_i F_i$ is feasible and gives $e<1$. The subspace is closed, so a best $G$ exists and is strictly positive.
+
+If $e>0$, choose a maximizing $\lambda$ oriented so that $F\cdot\lambda>0$. Fix a unit vector $u$. Set $w_i=|\lambda_i|$ and take the two value assignments $v_i=\pm\operatorname{sign}(\lambda_i)u$. They have identical observations since $A\lambda=0$. Their targets are $eu$ and $-eu$. The triangle inequality forces error at least $e$ on one of them. For $e=0$ the lower bound is immediate.
+
+For the upper bound, $G=A^\top b$ allows the decoder to evaluate $T_G$ by applying $b$ to each observation. Apply any linear functional of norm at most one to the values. Call the resulting scalar values $a_i$ and the two scalar means $x=T_G(w,a)$ and $y=T_F(w,a)$. Split $w_i$ into $w_i(1\pm a_i)/2$ on signs $\pm1$. On each part the ratio of the $G$-mass to the $F$-mass lies in $[1-e,1+e]$ whenever that part is nonempty. Taking the extreme ratios of the two parts gives
+\[
+       \frac{x-e}{1-ex}\le y\le \frac{x+e}{1+ex}.
+\]
+A missing part gives $x=y=\pm1$. The upper curve lies below its tangent at zero because
+\[
+   e+(1-e^2)x-\frac{x+e}{1+ex}
+   =\frac{e(1-e^2)x^2}{1+ex}\ge0 .
+\]
+Apply the same calculation to $-x,-y$. Taking the supremum over the dual unit ball gives the claimed norm bound. For $0<e<1$, equality in either scalar tangent bound requires $x=0$.
+\end{proof}
+
+\subh{The cost of insisting on ordinary normalization}
+For any positive surrogate $G$ put $a=\min G_i/F_i$ and $b=\max G_i/F_i$. Its worst error without scaling is
+\[
+  2\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}.
+\]
+Indeed, rescale $G$ by $2/(a+b)$, which leaves $T_G$ unchanged. With $h=(b-a)/(b+a)$ the interval above gives a maximum of $h(1-x^2)/(1+hx)$ at $x=-h/(1+\sqrt{1-h^2})$ for $h>0$. The case $h=0$ is exact. Put opposite unit values at the two extrema with $F$-weighted probabilities proportional to $\sqrt b,\sqrt a$, respectively, to attain it. This is the sharp Hilbert-distance variation bound \cite{cf}. Minimizing over $G$ gives $2e/(1+\sqrt{1-e^2})$.
+\newpage
+
+\sect{3 \quad A ten-key obstruction}
+Let $M=\{1,\ldots,16\}$ and $L=\lcm M=720720$. For each $m\in M$, the rows of $A$ indicate all residues modulo $m$. Set
+\[
+ c_m(t)=\sum_{d\mid\gcd(m,t)}d\,\mu(m/d),\quad K_m=c_m/\varphi(m),\quad
+ F(t)=\exp\left(\frac1{16}\sum_{m\in M}K_m(t)-1\right).
+\]
+Here $\mu$ is the M\"obius function and $\varphi$ is Euler's totient. The constant shift cancels under normalization. Each $K_m$ averages the primitive characters of order $m$ \cite{vt}. The $136$ rows span the $80$ character directions of orders in $M$, since the bank contains every divisor of each order. Multiplication by units modulo $L$ permutes rows and fixes $F$. Averaging a minimizer over these units preserves feasibility and error optimality. Its Fourier coefficients are constant on each primitive orbit, so $G=\sum_m b_m K_m$ suffices.
+
+\begin{thm}\label{th:default}
+For this bank and target, the minimax error lies in
+\[
+[0.062747602425154577,\ 0.062747602425154578].
+\]
+Two histories of ten unit masses each attain target separation $2e$ with identical observations. Every such extremal pair with unit masses needs at least ten keys in each history.
+\end{thm}
+\subh{A witness that can be checked by hand}
+Assign value $+1$ at each entry of the first row below and $-1$ at each entry of the second. All masses are one. Reverse all values to obtain the other history.
+\[
+\begin{array}{c|rrrrr}
+ +1&-764&268&-1698&0&0\\
+ -1&-60&-1188&-1170&-1232&1456
+\end{array}
+\]
+For each $m=1,\ldots,16$ the two rows reduce to the same multiset modulo $m$. This finite identity is checked by the Lean kernel. The weighted value observations therefore vanish. Grouping the signs by $g=\gcd(t,L)$ gives
+\[
+\begin{array}{c|rrrrrrrr}
+g&4&6&60&396&1170&1232&1456&720720\\\hline
+\lambda_g&2&1&-1&-1&-1&-1&-1&2 .
+\end{array}
+\]
+The targets are $\pm E$, where $E=(\lambda\cdot F)/(|\lambda|\cdot F)$. This proves $e\ge E$. The next page proves equality.
+
+\subh{A general lift}
+For a divisor-closed bank, any signed class vector annihilating all $K_m$ sums to zero on every fibre of $g\mapsto\gcd(g,m)$. Indeed $\sum_{d\mid m}c_d(t)=m\ind_{m\mid t}$, and M\"obius inversion gives each fibre indicator. Choose $t_g\equiv\gcd(g,p^a)\pmod{p^a}$ for each $p^a\Vert L$. Then $t_g\bmod m$ depends only on $\gcd(g,m)$ and $\gcd(t_g,L)=g$. This lifts a class witness to one site per occupied class, eight here.
+\newpage
+
+\sect{4 \quad An exact upper certificate}
+Write $K_{gm}=K_m(g)$ on the $240$ divisors of $L$. Let $S$ be the eight classes on page 3, $s_g=\operatorname{sign}\lambda_g$, $J=S\setminus\{L\}$ and $P=(1,3,4,5,7,9,11)$. Exact elimination gives $K^\top\lambda=0$ and an invertible $K_{JP}$. Start with the rational coefficients $b$ in \texttt{minimax.json}. Correct only coordinates $P$ by
+\[
+ \Delta_P=K_{JP}^{-1}\left((F_g(1-E s_g))_{g\in J}-K_{J,:}b\right).
+\]
+The eighth equation follows by multiplying the residuals by $\lambda$, since $\lambda\cdot F=E|\lambda|\cdot F$. The following checks use exact rational endpoints. For $0\le x\le2$, let $S_n(x)=\sum_{j=0}^n x^j/j!$. The ratio of successive tail terms gives
+\[
+ S_{28}(x)\le e^x\le S_{28}(x)+\frac{x^{29}}{29!}\frac1{1-x/30}.
+\]
+Invert the endpoints and round outward to multiples of $10^{-30}$ to enclose $F_g$. The verifier bounds the correction using the absolute inverse times the absolute residual bounds. It obtains
+\[
+\|\Delta\|_1\le 2.731\cdot10^{-15},\qquad
+\max_{g\notin S}\left|\frac{(K(b+\Delta))_g}{F_g}-1\right|\le0.062733086176418832 .
+\]
+Thus all other constraints have strict slack, proving $e=E$. The rational decoder uses $b$ without correction and a certified error upper bound $0.062747602425155195$.
+
+\subh{Why fewer keys cannot give the same separation}
+For two scalar histories attaining separation $2e$, equality in both tangent bounds forces $x=0$ and targets $\pm e$. Since $G=K(b+\Delta)$,
+\[
+ \left|\sum_i(F_i-G_i)w_i v_i\right|\le e\sum_i F_i w_i
+\]
+must be tight. All positive mass lies on $S$, with values $s_g$ in one history and $-s_g$ in the other. Write their class masses as $u,u'$. Equal observations imply both $u-u'$ and $s\odot(u+u')$ lie in $\ker K_{S,:}^{\top}=\R\lambda$, where $\odot$ denotes entrywise multiplication. Thus $u+u'=c|\lambda|$ and $u-u'=c'\lambda$. Since $G\cdot(s\odot u)=0$ and $G\cdot\lambda=0$, we get $c'G\cdot|\lambda|=0$. Positivity forces $c'=0$. Each history has masses $(c/2)|\lambda|$. With unit keys $c/2$ is a positive integer, proving Theorem~\ref{th:default}.
+
+\subh{Sharp window thresholds}
+For $|t|\le1697$ the verifier in \texttt{short\_witness.py} adds $9\cdot10^{-8}$ times an even integer combination of residue indicators to $Kb$. It bounds the relative error by $0.062747512425153916$ on every site. At radius $1698$ the pair on page 3 fits. For one-sided lags $0\le t\le2643$, \texttt{causal.py} certifies an upper bound below $0.062747593$ in the same way. At $2644$ use positive-value lags $(0,0,1698,1996,2644)$ and negative-value lags $(60,1170,1188,1456,2464)$. The histograms agree and the signed class totals again equal $\lambda$. Monotonicity under adding sites proves both thresholds. These are windows of allowed offsets with arbitrary nonnegative mass and repeated positions.
+\newpage
+\sect{5 \quad Exact memory before exponentiation}
+For any nonempty finite bank of distinct orders $M$, put $L=\lcm M$ and $D=\sum_{m\in M}\varphi(m)$. Let $W$ be the real span of the real and imaginary parts of characters of exact orders in $M$. The translates of $c_m$ span the corresponding summand, so a static additive linear state with linear decoding of every translate needs $D$ coordinates per scalar channel.
+
+This bound holds on just $D$ consecutive positions. With $Z$ the square Vandermonde matrix of the distinct active roots, the matrix of $\sum_m c_m$ there is $ZZ^*$. Thus distinct histograms on these sites give different answers. With $V$ token classes, $N$ slots, repeated positions and masked padding, any deterministic exact state must distinguish at least $\binom{N+VD}{VD}$ histories by stars and bars. This also holds for absolute error $<1/(2D)$ on $\sum_m c_m/D$ since rounding recovers the integer answer.
+
+\begin{thm}[Sparse updates]
+For divisor-closed $M$ define $M(d)=\max\{m\in M:d\mid m\}$. Among width-$D$ additive linear encoders of $W$, the minimum mean number of coordinates updated at a uniform residue is
+\[
+                   \sum_{d\in M}\frac{\varphi(d)}{M(d)} .
+\]
+A binary encoder attains the bound and decodes unnormalized counts over the integers.
+\end{thm}
+\begin{proof}
+Use the CRT grid of base-$p$ digits for every $p^a\Vert L$. Use $p-1$ as the default digit. A partial assignment $T$ of nondefault digits has order $d$ given by the smallest divisor whose digits include $T$. There are $\varphi(d)$ such assignments of order $d$, since the highest required digit of each prime must be nondefault. Their indicators with $d\in M$ form a basis of $W$ by tensoring the one-digit bases of constants and nondefault indicators. Extend each assignment to a single residue modulo $M(d)$ by setting the other digits to default. Expanding each default indicator as one minus the sum of nondefault indicators produces a unit triangular change of basis by inclusion. This proves the upper bound and integral recovery.
+
+For the converse, take a nonzero row $f$ and an order $m$ maximal under divisibility in its Fourier support. Fix all digits below the top digits of $m$ where its order-$m$ component has a nonzero slice. That slice sums to zero along each top digit by primitivity. Contract $f$ against the slice along these top digits. Every other active order omits some such digit and vanishes under this contraction. The result is the positive squared norm of the slice for each of $L/m$ choices of the remaining digits. Thus $|\supp f|\ge L/m$. A row with nonzero order-$d$ component therefore has support at least $L/M(d)$ by choosing $m$ divisible by $d$. A nonzero term of the basis determinant matches $\varphi(d)$ distinct rows to each order $d$. Sum their support bounds and divide by $L$.
+\end{proof}
+\newpage
+
+\sect{6 \quad Modular memory and two kinds of error}
+Stack the matrices $(c_m(i-j))_{i,j\in\Z/L}$ to form $T$. Repeated rows have no effect on nonzero Smith invariants. Fix a prime $p$. Group orders as $up^a$ by their $p$-free core $u$.
+
+\begin{prop}[Smith valuations]
+Within each core, process selected $a$ in increasing order. Level zero adds one zero. For $a>0$ put $k=p^{a-1}-\sum_{b<a}\varphi(p^b)$, summing only over selected levels. Add $k$ copies of $a-1$ and $\varphi(p^a)-k$ copies of $a$. Repeat the list $\varphi(u)$ times and combine the cores.
+\end{prop}
+\begin{proof}
+Over $\Z_{(p)}$, write $L=L'p^h$ with $p\nmid L'$. The circulants $c_u/L'$ on the $L'$ sites for $u\mid L'$ are complementary projectors over the local ring by character orthogonality. Their ranks are $\varphi(u)$. CRT therefore reduces each core to the selected $p$-levels.
+
+In the lattice of functions of period $p^a$, use the parent indicators of period $p^{a-1}$ and the first $p-1$ children per parent as a basis. The new rows are $p^a$ times a child minus $p^{a-1}$ times its parent. The last row per parent is redundant. Change the parent basis to Smith coordinates for earlier rows, mirroring that change on each child index. Earlier pivots divide $p^{a-1}$ by induction and clear the corresponding parent terms. A free parent leaves one pivot $p^{a-1}$ and $p-2$ pivots $p^a$ by subtracting the first row from the others. There are $k$ free parents. Each periodic lattice is a direct summand of the next, so skipped levels preserve the calculation.
+\end{proof}
+
+Let the valuations be $v_i$, with $q\ge1$ and $b\ge0$ integers. The number of reachable outputs modulo $p^q$ is $p^{\sum_i(q-v_i)_+}$. For unrestricted integer updates every distinct output must be distinguishable. A packed image coordinate attains this state count. The minimum rank among integer lifts is $r_q=\#\{i:v_i<q\}$. Dropping divisible pivots attains it. Conversely the image needs $r_q$ generators by reduction of the image group modulo its own $p$-multiple. A rank-$R$ integer lift supplies at most $R$ generators via its column lattice.
+
+\subh{A finite comparison inspired by arithmetic tensor geometry \cite{atg}}
+Suppose $T=Z+p^qH+E$ with $p^b Z,H$ integral and $\|E\|_F\le\epsilon L\sqrt D$, $0\le\epsilon<1$. All $D$ nonzero singular values of $T$ equal $L$ by orthogonality. Hence $T-E$ has rank at least $k=\lceil(1-\epsilon^2)D\rceil$. A nonzero $k$-minor has absolute value at most $[L(1+\epsilon\sqrt{D/k})]^k$ by the Frobenius bound on its submatrix and AM--GM. If $R=\rank Z<k$, expansion by columns makes the minor a multiple of $p^{q(k-R)-bR}$. This gives a computable rank floor. Also $E$ has at most $\lfloor p^{2b}\|E\|_F^2\rfloor$ nonzeros by integrality, so $R\ge r_q-\lfloor p^{2b}\epsilon^2 L^2D\rfloor$.
+\newpage
+
+\sect{7 \quad Implementation and evidence}
+For $M=\{1,\ldots,16\}$ the sparse basis needs $80$ counters per symbol and $12391/2002$ updates on average. The earlier divisor algorithm used $136$ counters and $16$ updates. For the separate modular problem, the binary valuations have multiplicities $(49,13,6,4,8)$ at levels $0$ through $4$. At $q=8$ the exact image takes $571$ bits per channel. At $q=64$, $b=4$, $\epsilon=0.1$, Section 6 certifies rank at least $53$. These quantities measure different resources.
+
+\subh{An exploratory CPU comparison}
+Each entry is the median time in milliseconds for a fresh forward pass of the evidence head. We used one Apple M2 CPU thread, PyTorch 2.14.1, batch one, vocabulary 16, uniform coefficients, FP32 output and identity projection. Each length has three random inputs and six rotations of the call order per input. Each native kernel accumulates integral counts and weights them in FP64. Compilation and setup are separate.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & 128 & 512 & 2,048 & 8,192\\
+\midrule
+Dense PyTorch & 0.134 & 1.341 & 20.380 & 217.000\\
+Sorted PyTorch & 0.634 & 1.394 & 4.688 & 18.374\\
+Native, 136 counters & 0.052 & 0.095 & 0.297 & 1.115\\
+Native, 80 saved and 136 working & 0.053 & 0.096 & 0.279 & 1.036\\
+Native, 80 throughout & 0.142 & 0.448 & 1.703 & 6.695\\
+Native, separate orders & 0.111 & 0.331 & 1.235 & 4.887\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compilation took 72.9 ms in this run. The two fastest paths use the same unsorted scan. Direct sparse updates reduce writes but require more work to decode. The saved counters occupy 10,240 bytes instead of 17,408. This excludes tables, scratch, inputs and outputs. The separate checkpoint test covered 32 learned readouts on 16 distinct synthetic inputs. The largest FP64 absolute difference against dense evaluation was $1.21\cdot10^{-13}$ after rounding. These measurements concern a component on one host.
+
+\subh{Scope and reproducibility}
+For stable per-key masses times query-dependent class factors, keep a pair of sketches per class and combine their contributions before division. The exact rational implementation does this. Fully query-dependent content can require a fresh scan. The mathematical bounds assume exact arithmetic. Files alongside this draft contain the raw timings, rational witnesses, independent checks, Lean proofs of selected lemmas and scope of the tests.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{vt} P. P. Vaidyanathan and S. Tenneti. \href{https://doi.org/10.1098/rsta.2018.0446}{Srinivasa Ramanujan and signal-processing problems}. Phil. Trans. R. Soc. A, 378, 2020.
+\bibitem{cf} S. N. Cohen and E. Fausti. \href{https://arxiv.org/abs/2309.02413}{Hyperbolic contractivity and the Hilbert metric on probability measures}. arXiv:2309.02413.
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. December 11, 2026 edition, Section 2.
+\end{thebibliography}
+\endgroup
+\end{document}

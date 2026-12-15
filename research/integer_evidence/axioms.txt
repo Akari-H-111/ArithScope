@@ -1,0 +1,13 @@
+'ArithScope.Collision.lag_collision' does not depend on any axioms
+'ArithScope.Collision.residue_collision' does not depend on any axioms
+'ArithScope.Collision.fixed_target_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.path_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.Power.power_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.Power.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.Power.residue_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.tensor_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.prefix_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.causal_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.tensor_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.Minimax.scalar_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithScope.IntegerEvidence.Minimax.two_point_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
