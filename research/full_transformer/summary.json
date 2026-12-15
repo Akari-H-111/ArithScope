@@ -1,0 +1,646 @@
+{
+  "sha256": "d103ddd96de6b099605ad32093af8e8905f29afc05e643fdc6549c8b9dcf3781",
+  "source_bundle": "85ef16db5383d75cbc75e89cef50167eec718e0dbddaade7e9498a68f26ac6fc",
+  "timings": 980,
+  "token_positions": 59904,
+  "changed": 0,
+  "head_error": 0.023900252288705754,
+  "logit_shift": 0.0013727545738220215,
+  "errors": {
+    "regular": 1.1444091796875e-05,
+    "sorted": 1.1444091796875e-05,
+    "minimax": 0.0
+  },
+  "rows": [
+    {
+      "shape": [
+        2,
+        64,
+        4
+      ],
+      "n": 128,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 1.798112,
+        "dense": 2.667536,
+        "sorted": 8.080416,
+        "regular": 3.925504,
+        "target": 2.64088,
+        "surrogate": 2.62912,
+        "minimax": 3.755552
+      },
+      "wall_ms": {
+        "backbone": 1.825627,
+        "dense": 2.694779,
+        "sorted": 8.109087,
+        "regular": 3.956056,
+        "target": 2.6723135,
+        "surrogate": 2.6568265,
+        "minimax": 3.7837765
+      },
+      "peak_bytes": {
+        "backbone": 361472,
+        "dense": 380928,
+        "sorted": 361472,
+        "regular": 394752,
+        "target": 684032,
+        "surrogate": 684032,
+        "minimax": 648192
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.6795397482718143,
+          "wall": 0.6811781734131166,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 2.0584403938959173,
+          "wall": 2.049790751192602,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 0.7031935651536713,
+          "wall": 0.7062556416849674,
+          "faster_pairs": 0
+        },
+        "surrogate_over_minimax": {
+          "event": 0.7000622012423208,
+          "wall": 0.7021626409487981,
+          "faster_pairs": 0
+        },
+        "backbone_over_minimax": {
+          "event": 0.4787876722250151,
+          "wall": 0.4824880645038099,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        64,
+        4
+      ],
+      "n": 512,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 1.793536,
+        "dense": 2.661376,
+        "sorted": 7.895056,
+        "regular": 3.9434240000000003,
+        "target": 2.644992,
+        "surrogate": 2.627024,
+        "minimax": 3.7391360000000002
+      },
+      "wall_ms": {
+        "backbone": 1.829157,
+        "dense": 2.689677,
+        "sorted": 7.934071,
+        "regular": 3.9723615,
+        "target": 2.672756,
+        "surrogate": 2.654973,
+        "minimax": 3.7675305
+      },
+      "peak_bytes": {
+        "backbone": 1445888,
+        "dense": 5455872,
+        "sorted": 1445888,
+        "regular": 1554432,
+        "target": 7454720,
+        "surrogate": 7454720,
+        "minimax": 2563584
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.6748896390547909,
+          "wall": 0.6770977414819875,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 2.002081439885744,
+          "wall": 1.9973184716446377,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 0.7073805285499108,
+          "wall": 0.7094185435260578,
+          "faster_pairs": 0
+        },
+        "surrogate_over_minimax": {
+          "event": 0.7025751403532794,
+          "wall": 0.7046984755664221,
+          "faster_pairs": 0
+        },
+        "backbone_over_minimax": {
+          "event": 0.479665890729837,
+          "wall": 0.4855055586145885,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        64,
+        4
+      ],
+      "n": 2048,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 1.8012160000000002,
+        "dense": 2.778112,
+        "sorted": 8.561664,
+        "regular": 3.9562239999999997,
+        "target": 3.35456,
+        "surrogate": 3.3556480000000004,
+        "minimax": 3.79184
+      },
+      "wall_ms": {
+        "backbone": 1.8321055,
+        "dense": 2.804115,
+        "sorted": 8.591903,
+        "regular": 3.9850315,
+        "target": 3.3809305,
+        "surrogate": 3.382542,
+        "minimax": 3.8232855
+      },
+      "peak_bytes": {
+        "backbone": 5783552,
+        "dense": 84738048,
+        "sorted": 5783552,
+        "regular": 6185984,
+        "target": 63512576,
+        "surrogate": 63512576,
+        "minimax": 10217472
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.7022130192830336,
+          "wall": 0.7036619409407429,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 2.164099909408568,
+          "wall": 2.156043935913681,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 0.88467867842525,
+          "wall": 0.884299773061677,
+          "faster_pairs": 0
+        },
+        "surrogate_over_minimax": {
+          "event": 0.8849656103633066,
+          "wall": 0.8847212691806563,
+          "faster_pairs": 0
+        },
+        "backbone_over_minimax": {
+          "event": 0.4750242626271151,
+          "wall": 0.47919662290456727,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        64,
+        4
+      ],
+      "n": 4096,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 2.88256,
+        "dense": 6.432768,
+        "sorted": 14.672896000000001,
+        "regular": 5.7088,
+        "target": 8.02304,
+        "surrogate": 8.034816,
+        "minimax": 5.980672
+      },
+      "wall_ms": {
+        "backbone": 2.9126295,
+        "dense": 6.46149,
+        "sorted": 14.704221,
+        "regular": 5.738965,
+        "target": 8.05348,
+        "surrogate": 8.06507,
+        "minimax": 6.0103975
+      },
+      "peak_bytes": {
+        "backbone": 11567104,
+        "dense": 190554112,
+        "sorted": 11567104,
+        "regular": 12364800,
+        "target": 136339456,
+        "surrogate": 136339456,
+        "minimax": 21214208
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 1.126816143497758,
+          "wall": 1.125898136684925,
+          "faster_pairs": 14
+        },
+        "sorted_over_regular": {
+          "event": 2.570224215246637,
+          "wall": 2.56217297021327,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 1.341494735039808,
+          "wall": 1.3399246888412955,
+          "faster_pairs": 14
+        },
+        "surrogate_over_minimax": {
+          "event": 1.3434637445424191,
+          "wall": 1.3418530138813616,
+          "faster_pairs": 14
+        },
+        "backbone_over_minimax": {
+          "event": 0.48197928259566813,
+          "wall": 0.4845984812152607,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        2,
+        64,
+        4
+      ],
+      "n": 8192,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 7.6288,
+        "dense": 20.9239045,
+        "sorted": 30.5024005,
+        "regular": 12.719104,
+        "target": 27.3996805,
+        "surrogate": 27.305951999999998,
+        "minimax": 12.73856
+      },
+      "wall_ms": {
+        "backbone": 7.6601415,
+        "dense": 20.954626,
+        "sorted": 30.536582,
+        "regular": 12.750494,
+        "target": 27.4326475,
+        "surrogate": 27.3408585,
+        "minimax": 12.7716995
+      },
+      "peak_bytes": {
+        "backbone": 23134208,
+        "dense": 402186240,
+        "sorted": 23134208,
+        "regular": 25503232,
+        "target": 279896064,
+        "surrogate": 279896064,
+        "minimax": 41694208
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 1.6450769252299533,
+          "wall": 1.6434364033268045,
+          "faster_pairs": 14
+        },
+        "sorted_over_regular": {
+          "event": 2.3981563874310643,
+          "wall": 2.3949332472922227,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 2.15092447654994,
+          "wall": 2.1479245968792173,
+          "faster_pairs": 14
+        },
+        "surrogate_over_minimax": {
+          "event": 2.1435666197749197,
+          "wall": 2.1407376911741465,
+          "faster_pairs": 14
+        },
+        "backbone_over_minimax": {
+          "event": 0.5988745980707396,
+          "wall": 0.5997746423645498,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        256,
+        8
+      ],
+      "n": 128,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 4.940799999999999,
+        "dense": 5.82144,
+        "sorted": 11.283968,
+        "regular": 7.129072,
+        "target": 5.8961760000000005,
+        "surrogate": 5.784064000000001,
+        "minimax": 6.880768
+      },
+      "wall_ms": {
+        "backbone": 4.9785995,
+        "dense": 5.854768,
+        "sorted": 11.314167,
+        "regular": 7.156506,
+        "target": 5.9267985,
+        "surrogate": 5.8133195,
+        "minimax": 6.9137525
+      },
+      "peak_bytes": {
+        "backbone": 1442816,
+        "dense": 1442816,
+        "sorted": 1442816,
+        "regular": 1442816,
+        "target": 1497088,
+        "surrogate": 1497088,
+        "minimax": 1794048
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.816577529305357,
+          "wall": 0.8181042536679212,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 1.5828102170941745,
+          "wall": 1.5809624137812501,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 0.8569066708832503,
+          "wall": 0.8572477102702187,
+          "faster_pairs": 0
+        },
+        "surrogate_over_minimax": {
+          "event": 0.840613140858695,
+          "wall": 0.8408341924302324,
+          "faster_pairs": 0
+        },
+        "backbone_over_minimax": {
+          "event": 0.7180593794181114,
+          "wall": 0.720100914807118,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        256,
+        8
+      ],
+      "n": 512,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 4.80104,
+        "dense": 5.740544,
+        "sorted": 10.920448,
+        "regular": 6.94272,
+        "target": 5.649424,
+        "surrogate": 5.659136,
+        "minimax": 6.7584
+      },
+      "wall_ms": {
+        "backbone": 4.828817,
+        "dense": 5.768369,
+        "sorted": 10.9493175,
+        "regular": 6.9700525,
+        "target": 5.6785935,
+        "surrogate": 5.687134,
+        "minimax": 6.786252
+      },
+      "peak_bytes": {
+        "backbone": 5771264,
+        "dense": 5849088,
+        "sorted": 5771264,
+        "regular": 5771264,
+        "target": 10960896,
+        "surrogate": 10960896,
+        "minimax": 7126016
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.8268436578171092,
+          "wall": 0.8275933359182014,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 1.572935103244838,
+          "wall": 1.5709088991797406,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 0.8359114583333334,
+          "wall": 0.8367790497611937,
+          "faster_pairs": 0
+        },
+        "surrogate_over_minimax": {
+          "event": 0.8373484848484849,
+          "wall": 0.8380375500349825,
+          "faster_pairs": 0
+        },
+        "backbone_over_minimax": {
+          "event": 0.7103811553030304,
+          "wall": 0.7115587514286236,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        256,
+        8
+      ],
+      "n": 2048,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 6.53568,
+        "dense": 7.50896,
+        "sorted": 14.640608,
+        "regular": 8.990736,
+        "target": 9.55904,
+        "surrogate": 9.470976,
+        "minimax": 8.635904
+      },
+      "wall_ms": {
+        "backbone": 6.564021,
+        "dense": 7.538516,
+        "sorted": 14.669719,
+        "regular": 9.021675,
+        "target": 9.590834,
+        "surrogate": 9.499824,
+        "minimax": 8.668008
+      },
+      "peak_bytes": {
+        "backbone": 23085056,
+        "dense": 86310912,
+        "sorted": 23085056,
+        "regular": 23085056,
+        "target": 76619776,
+        "surrogate": 76619776,
+        "minimax": 28444160
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 0.8351885763301247,
+          "wall": 0.8356004843889855,
+          "faster_pairs": 0
+        },
+        "sorted_over_regular": {
+          "event": 1.6284103993265957,
+          "wall": 1.6260527008565484,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 1.1068951206497895,
+          "wall": 1.1064634458113096,
+          "faster_pairs": 14
+        },
+        "surrogate_over_minimax": {
+          "event": 1.096697693721468,
+          "wall": 1.0959639169691584,
+          "faster_pairs": 14
+        },
+        "backbone_over_minimax": {
+          "event": 0.7568032252327029,
+          "wall": 0.7572698363914754,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        256,
+        8
+      ],
+      "n": 4096,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 17.729536,
+        "dense": 21.7656315,
+        "sorted": 33.356289000000004,
+        "regular": 20.9571835,
+        "target": 24.9907195,
+        "surrogate": 24.9379835,
+        "minimax": 21.1445765
+      },
+      "wall_ms": {
+        "backbone": 17.7607015,
+        "dense": 21.7979675,
+        "sorted": 33.3952215,
+        "regular": 20.9922765,
+        "target": 25.0219415,
+        "surrogate": 24.9744635,
+        "minimax": 21.176008
+      },
+      "peak_bytes": {
+        "backbone": 46170112,
+        "dense": 193699840,
+        "sorted": 46170112,
+        "regular": 46170112,
+        "target": 162160640,
+        "surrogate": 162160640,
+        "minimax": 58486784
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 1.0385761760400678,
+          "wall": 1.03838035384109,
+          "faster_pairs": 12
+        },
+        "sorted_over_regular": {
+          "event": 1.591639878517073,
+          "wall": 1.5908337287763907,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 1.1818973768521683,
+          "wall": 1.1816174937221406,
+          "faster_pairs": 14
+        },
+        "surrogate_over_minimax": {
+          "event": 1.1794033094018224,
+          "wall": 1.1793754280787956,
+          "faster_pairs": 14
+        },
+        "backbone_over_minimax": {
+          "event": 0.8384909482580557,
+          "wall": 0.8387181143868099,
+          "faster_pairs": 0
+        }
+      }
+    },
+    {
+      "shape": [
+        6,
+        256,
+        8
+      ],
+      "n": 8192,
+      "samples": 14,
+      "event_ms": {
+        "backbone": 58.9742065,
+        "dense": 75.11551700000001,
+        "sorted": 89.169411,
+        "regular": 61.1983355,
+        "target": 86.9155845,
+        "surrogate": 82.5559045,
+        "minimax": 62.4865285
+      },
+      "wall_ms": {
+        "backbone": 59.013715,
+        "dense": 75.158695,
+        "sorted": 89.20294,
+        "regular": 61.2385,
+        "target": 86.9554455,
+        "surrogate": 82.5993245,
+        "minimax": 62.526296
+      },
+      "peak_bytes": {
+        "backbone": 92340224,
+        "dense": 408477696,
+        "sorted": 92340224,
+        "regular": 92340224,
+        "target": 332455936,
+        "surrogate": 332455936,
+        "minimax": 114644480
+      },
+      "ratios": {
+        "dense_over_regular": {
+          "event": 1.2274111115326007,
+          "wall": 1.2273111686275788,
+          "faster_pairs": 14
+        },
+        "sorted_over_regular": {
+          "event": 1.4570561482019393,
+          "wall": 1.4566480237105741,
+          "faster_pairs": 14
+        },
+        "target_over_minimax": {
+          "event": 1.3909491627463348,
+          "wall": 1.390702009599289,
+          "faster_pairs": 14
+        },
+        "surrogate_over_minimax": {
+          "event": 1.3211792442590244,
+          "wall": 1.321033385697435,
+          "faster_pairs": 14
+        },
+        "backbone_over_minimax": {
+          "event": 0.9437907324296309,
+          "wall": 0.9438223399639728,
+          "faster_pairs": 0
+        }
+      }
+    }
+  ]
+}
