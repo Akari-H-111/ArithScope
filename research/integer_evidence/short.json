@@ -1,0 +1,260 @@
+{
+  "scope": "Fixed minimax dual, ten unit signed entries, integer offsets from query zero, equal residue histograms.",
+  "counting": "Unordered within each class, counting reflected histories separately.",
+  "period": 720720,
+  "orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "minimum_distinct_positions": 8,
+  "independent": {
+    "one_position_per_class": false,
+    "inclusive_search_radius": 1698,
+    "negative_tuples_before_filtering": 384,
+    "full_histogram_tests": 20,
+    "solutions_in_interval": 2,
+    "minimizers": 2,
+    "minimum_max_abs_position": 1698,
+    "distinct_positions": 9,
+    "witness": {
+      "positions": [
+        -764,
+        268,
+        -1698,
+        0,
+        0,
+        -60,
+        -1188,
+        -1170,
+        -1232,
+        1456
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "second_history": "negate every value",
+      "query": 0,
+      "equal_histogram_bins_per_channel": 136,
+      "equal_mixed_counters_per_channel": 80,
+      "sketch_output": 0,
+      "positive_target_enclosure": [
+        "365032210462481616139924309673/5817468657832664045785327940354",
+        "365032210462481616139924309681/5817468657832664045785327940346"
+      ],
+      "minimax_error": [
+        "0.062747602425154577",
+        "0.062747602425154578"
+      ],
+      "rational_decoder_upper": "0.062747602425155195"
+    }
+  },
+  "restricted_bound": {
+    "scope": "Nonnegative masses with positive total, value norms at most one, all residue observations.",
+    "minimum_radius_for_global_minimax_error": 1698,
+    "checked_absolute_offsets": [
+      0,
+      1697
+    ],
+    "symmetry": "Both F and G are even.",
+    "surrogate": "Raw rational coefficients of minimax.json in the K_m basis plus eta times H.",
+    "separator_basis": "Triples [m,r,c] contribute c when t is congruent to r or -r mod m.",
+    "separator": [
+      [
+        3,
+        1,
+        26
+      ],
+      [
+        4,
+        2,
+        25
+      ],
+      [
+        5,
+        0,
+        -6
+      ],
+      [
+        7,
+        0,
+        3
+      ],
+      [
+        7,
+        2,
+        20
+      ],
+      [
+        8,
+        4,
+        -11
+      ],
+      [
+        9,
+        4,
+        30
+      ],
+      [
+        11,
+        1,
+        16
+      ],
+      [
+        11,
+        2,
+        6
+      ],
+      [
+        11,
+        3,
+        -4
+      ],
+      [
+        11,
+        4,
+        -24
+      ],
+      [
+        11,
+        5,
+        26
+      ],
+      [
+        13,
+        0,
+        4
+      ],
+      [
+        13,
+        1,
+        10
+      ],
+      [
+        13,
+        2,
+        -10
+      ],
+      [
+        13,
+        3,
+        -30
+      ],
+      [
+        13,
+        4,
+        20
+      ],
+      [
+        13,
+        5,
+        -10
+      ],
+      [
+        15,
+        1,
+        -10
+      ],
+      [
+        15,
+        4,
+        20
+      ],
+      [
+        15,
+        6,
+        10
+      ],
+      [
+        15,
+        7,
+        40
+      ],
+      [
+        16,
+        6,
+        10
+      ]
+    ],
+    "eta": "9/100000000",
+    "active_absolute_offsets": 148,
+    "minimum_signed_margin": 1,
+    "maximizing_absolute_offset_for_bound": 0,
+    "relative_upper_rational": "7064741839408718494509/112589990684262400000000",
+    "relative_upper": "0.062747512425153916",
+    "global_lower": "0.062747602425154577",
+    "strict_gap_lower_rational": "98956047227617747277627/1099511627776000000000000000000"
+  },
+  "repeated": {
+    "one_position_per_class": true,
+    "inclusive_search_radius": 13552,
+    "negative_tuples_before_filtering": 2280960,
+    "full_histogram_tests": 822,
+    "solutions_in_interval": 2,
+    "minimizers": 2,
+    "minimum_max_abs_position": 13552,
+    "distinct_positions": 8,
+    "witness": {
+      "positions": [
+        -1852,
+        -1852,
+        -6546,
+        0,
+        0,
+        -6780,
+        -396,
+        -1170,
+        -13552,
+        11648
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "second_history": "negate every value",
+      "query": 0,
+      "equal_histogram_bins_per_channel": 136,
+      "equal_mixed_counters_per_channel": 80,
+      "sketch_output": 0,
+      "positive_target_enclosure": [
+        "365032210462481616139924309673/5817468657832664045785327940354",
+        "365032210462481616139924309681/5817468657832664045785327940346"
+      ],
+      "minimax_error": [
+        "0.062747602425154577",
+        "0.062747602425154578"
+      ],
+      "rational_decoder_upper": "0.062747602425155195"
+    }
+  }
+}

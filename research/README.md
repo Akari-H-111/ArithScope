@@ -7,6 +7,7 @@ the two 2026-10-15 studies carry a `MANIFEST.sha256` that still verifies.
 
 | Directory | What it asked | Outcome |
 |---|---|---|
+| [Integer evidence and optimal recovery](integer_evidence/) | How much arithmetic state is needed, and what can a normalized decoder recover? | Written bounds, finite certificates, selected Lean proofs and an exploratory CPU comparison. |
 | [`deltanet_hilbert/2026-10-15/`](deltanet_hilbert/2026-10-15/README.md) | Can exact arithmetic features improve the addressing and evidence handling of a delta-rule memory? | Restoring the constant character turns the T3 simplex comb into orthogonal phase addresses `D_P = 1[P | n]`; an additive count memory on them gives the exact Bayes posterior. Untrained mechanisms only. |
 | [`metacognition/2026-10-15/`](metacognition/2026-10-15/README.md) | Does a label-free backward pass add information that a forward evidence state lacks? | No for the uniform-target last-layer gradient (recoverable from forward tensors); counts give the exact posterior under independence and fail under copied observations. |
 | [`evidence_readout/2026-10-23/`](evidence_readout/2026-10-23/PROGRAM.md) | Does the count construction of the two studies above become a trainable ArithScope component? | Theory T9 (moved into `docs/MATH.md`), an adversarial audit, development pilots, and the design of E10, which was then preregistered and run ([`docs/PREREGISTRATION.md`](../docs/PREREGISTRATION.md), Section 13). |

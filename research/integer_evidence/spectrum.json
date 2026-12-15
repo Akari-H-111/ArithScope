@@ -1,0 +1,355 @@
+{
+  "compute": {
+    "backend": "Local Python standard library on CPU",
+    "colab_considered": true,
+    "selection_reason": "Fraction and Decimal use CPU arithmetic.",
+    "decimal_precision": 64
+  },
+  "balanced_crt": {
+    "arithmetic": "Exact rational certificates. Square roots and probabilities use Decimal.",
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "factor_per_match": 2,
+    "extremizer_indices": "match counts",
+    "hierarchy": [
+      {
+        "degree": 0,
+        "basis_width": 1,
+        "relative_error": "63/65",
+        "ratio_range_factor": "64",
+        "binomial_coefficients": [
+          "128/65"
+        ],
+        "dual": [
+          [
+            0,
+            "-1/65"
+          ],
+          [
+            6,
+            "64/65"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            6,
+            0
+          ],
+          "base_probabilities": [
+            "0.8888888888888888888888888888888888888888888888888888888888888889",
+            "0.1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "unit_output_error": "1.555555555555555555555555555555555555555555555555555555555555556"
+        }
+      },
+      {
+        "degree": 1,
+        "basis_width": 36,
+        "relative_error": "19/27",
+        "ratio_range_factor": "23/4",
+        "binomial_coefficients": [
+          "8/27",
+          "28/9"
+        ],
+        "dual": [
+          [
+            0,
+            "5/81"
+          ],
+          [
+            1,
+            "-4/27"
+          ],
+          [
+            6,
+            "64/81"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            0,
+            1
+          ],
+          "base_probabilities": [
+            "0.7057019449144505745686907300881374821056097850627232266857569353",
+            "0.2942980550855494254313092699118625178943902149372767733142430647"
+          ],
+          "unit_output_error": "0.8228077796578022982747629203525499284224391402508929067430277416"
+        }
+      },
+      {
+        "degree": 2,
+        "basis_width": 498,
+        "relative_error": "37/127",
+        "ratio_range_factor": "82/45",
+        "binomial_coefficients": [
+          "164/127",
+          "16/127",
+          "1100/381"
+        ],
+        "dual": [
+          [
+            0,
+            "-5/127"
+          ],
+          [
+            1,
+            "18/127"
+          ],
+          [
+            3,
+            "-40/127"
+          ],
+          [
+            6,
+            "64/127"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            1,
+            0
+          ],
+          "base_probabilities": [
+            "0.5744494542175740324394403548728781012788238337016913877612461675",
+            "0.4255505457824259675605596451271218987211761662983086122387538325"
+          ],
+          "unit_output_error": "0.2977978168702961297577614194915124051152953348067655510449846700"
+        }
+      },
+      {
+        "degree": 3,
+        "basis_width": 3382,
+        "relative_error": "17/241",
+        "ratio_range_factor": "129/112",
+        "binomial_coefficients": [
+          "224/241",
+          "292/241",
+          "88/241",
+          "552/241"
+        ],
+        "dual": [
+          [
+            0,
+            "5/241"
+          ],
+          [
+            1,
+            "-32/241"
+          ],
+          [
+            2,
+            "60/241"
+          ],
+          [
+            4,
+            "-80/241"
+          ],
+          [
+            6,
+            "64/241"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            0,
+            1
+          ],
+          "base_probabilities": [
+            "0.5176568464391909206414585009794208909956964157666563249938670122",
+            "0.4823431535608090793585414990205791090043035842333436750061329878"
+          ],
+          "unit_output_error": "0.07062738575676368256583400391768356398278566306662529997546804881"
+        }
+      },
+      {
+        "degree": 4,
+        "basis_width": 12174,
+        "relative_error": "1/80",
+        "ratio_range_factor": "81/79",
+        "binomial_coefficients": [
+          "81/80",
+          "77/80",
+          "89/80",
+          "53/80",
+          "353/200"
+        ],
+        "dual": [
+          [
+            0,
+            "-1/160"
+          ],
+          [
+            1,
+            "9/160"
+          ],
+          [
+            2,
+            "-3/16"
+          ],
+          [
+            3,
+            "1/4"
+          ],
+          [
+            5,
+            "-3/10"
+          ],
+          [
+            6,
+            "1/5"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            1,
+            0
+          ],
+          "base_probabilities": [
+            "0.5031251220798501745885124606607248231559722832171316574037594763",
+            "0.4968748779201498254114875393392751768440277167828683425962405237"
+          ],
+          "unit_output_error": "0.01250048831940069835404984264289929262388913286852662961503790523"
+        }
+      },
+      {
+        "degree": 5,
+        "basis_width": 24270,
+        "relative_error": "1/729",
+        "ratio_range_factor": "365/364",
+        "binomial_coefficients": [
+          "728/729",
+          "244/243",
+          "80/81",
+          "28/27",
+          "8/9",
+          "4/3"
+        ],
+        "dual": [
+          [
+            0,
+            "1/729"
+          ],
+          [
+            1,
+            "-4/243"
+          ],
+          [
+            2,
+            "20/243"
+          ],
+          [
+            3,
+            "-160/729"
+          ],
+          [
+            4,
+            "80/243"
+          ],
+          [
+            5,
+            "-64/243"
+          ],
+          [
+            6,
+            "64/729"
+          ]
+        ],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            0,
+            1
+          ],
+          "base_probabilities": [
+            "0.5003429356894442895673939904210333315337043062194067523434371136",
+            "0.4996570643105557104326060095789666684662956937805932476565628864"
+          ],
+          "unit_output_error": "0.001371742757777158269575961684133326134817224877627009373748454342"
+        }
+      },
+      {
+        "degree": 6,
+        "basis_width": 30030,
+        "relative_error": "0",
+        "ratio_range_factor": "1",
+        "binomial_coefficients": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "dual": [],
+        "gcd_classes_checked": 64,
+        "sharp_normalized": {
+          "indices_low_high": [
+            0,
+            0
+          ],
+          "base_probabilities": [
+            "0.5",
+            "0.5"
+          ],
+          "unit_output_error": "0"
+        }
+      }
+    ]
+  },
+  "uniform_positive_gains": {
+    "arithmetic": "Rank from the active orders. Masses and errors use Decimal.",
+    "extremizer_indices": "gcd classes",
+    "rates": {
+      "1": "1/16",
+      "2": "1/16",
+      "3": "1/16",
+      "4": "1/16",
+      "5": "1/16",
+      "6": "1/16",
+      "7": "1/16",
+      "8": "1/16",
+      "9": "1/16",
+      "10": "1/16",
+      "11": "1/16",
+      "12": "1/16",
+      "13": "1/16",
+      "14": "1/16",
+      "15": "1/16",
+      "16": "1/16"
+    },
+    "additive_rank": 80,
+    "exponential_rank": 720720,
+    "gcd_classes": 240,
+    "min_order_mass": "2.375442853937778554831264536315619364749491344235580531323E-7",
+    "max_relative_reconstruction_error": "1.66E-62",
+    "truncate_to_input_orders": {
+      "omitted_mass": "0.1786282066003617646985939836881880506430816543880479344789339681",
+      "min_ratio": "0.8213717933996382353014060163118119493569183456119520655210660319",
+      "max_ratio": "1.027483317009369381337451980845818092629303011005534178032381563",
+      "sharp_normalized": {
+        "indices_low_high": [
+          720720,
+          12
+        ],
+        "base_probabilities": [
+          "0.5279572906824768880165964920081405110884909646203550652759632764",
+          "0.4720427093175231119834035079918594889115090353796449347240367236"
+        ],
+        "unit_output_error": "0.1118291627299075520663859680325620443539638584814202611038531053"
+      }
+    }
+  }
+}

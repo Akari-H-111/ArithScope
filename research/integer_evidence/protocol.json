@@ -1,0 +1,38 @@
+{
+  "suite": "integer_evidence_20261215",
+  "status": "exploratory",
+  "environment": {
+    "selected": "local Apple M2 CPU, one PyTorch thread, one C11 thread",
+    "colab_considered": true,
+    "colab_selected": false,
+    "reason": "Exact arithmetic, Lean and CPU scans. Local E10 checkpoints stay on disk. No CUDA workload.",
+    "uploads": false
+  },
+  "benchmark": {
+    "lengths": [128, 512, 2048, 8192],
+    "seeds": [1215, 1216, 1217],
+    "batch": 1,
+    "vocab": 16,
+    "orders": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
+    "dtype": "float32",
+    "positions": "independent integers in [-2N, 2N]",
+    "mask": "independent 0.8 keep",
+    "beta": "uniform",
+    "projection": "identity",
+    "arms": ["dense", "sorted", "divisor", "expanded", "mixed", "path"],
+    "calls": "fresh prefix, full head forward, inference, one warmup per arm, then every cyclic rotation once per input",
+    "record": "nanoseconds per call and medians, setup separately, no speed threshold",
+    "reference": "FP64 sorted streaming",
+    "max_absolute": 0.002
+  },
+  "checkpoint_diagnostic": {
+    "selection": "all local E10 arithmetic evidence heads, FP32 parameters promoted to FP64",
+    "expected": 32,
+    "task": "periodic denoising from each checkpoint spec, new seed 20261215+training_seed",
+    "inputs": "one sequence of length 1024 per checkpoint with no padding and ordinary positions",
+    "chunk_ends": [0, 1, 37, 37, 513, 1024, 1024],
+    "arms": ["divisor", "expanded", "mixed", "path"],
+    "reference": "full dense head",
+    "max_absolute": 1e-9
+  }
+}

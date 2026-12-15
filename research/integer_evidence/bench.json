@@ -1,0 +1,884 @@
+{
+  "environment": {
+    "python": "3.13.16",
+    "machine": "arm64",
+    "os": "Darwin",
+    "cpu": "Apple M2",
+    "torch": "2.14.1",
+    "threads": 1,
+    "device": "cpu",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+  },
+  "compile_ns": 72921042,
+  "wrapper_setup_ns": {
+    "sorted": 67959,
+    "divisor": 97000,
+    "expanded": 1246250,
+    "mixed": 558041,
+    "path": 3361250
+  },
+  "median_ns": {
+    "128": {
+      "dense": 133875.0,
+      "sorted": 633771.0,
+      "divisor": 51749.5,
+      "expanded": 53228.5,
+      "mixed": 142250.0,
+      "path": 110708.5
+    },
+    "512": {
+      "dense": 1341145.5,
+      "sorted": 1393833.5,
+      "divisor": 95292.0,
+      "expanded": 95667.0,
+      "mixed": 448417.0,
+      "path": 330583.5
+    },
+    "2048": {
+      "dense": 20379708.5,
+      "sorted": 4687583.0,
+      "divisor": 297229.5,
+      "expanded": 278729.5,
+      "mixed": 1702500.5,
+      "path": 1235396.0
+    },
+    "8192": {
+      "dense": 217000000.0,
+      "sorted": 18373833.0,
+      "divisor": 1114874.5,
+      "expanded": 1035562.5,
+      "mixed": 6695458.5,
+      "path": 4886813.0
+    }
+  },
+  "rows": [
+    {
+      "n": 128,
+      "seed": 1215,
+      "max_abs": {
+        "dense": 2.0662943533977796e-07,
+        "sorted": 1.1126200361033511e-07,
+        "divisor": 1.1126200361033511e-07,
+        "expanded": 1.1126200361033511e-07,
+        "mixed": 1.1126200361033511e-07,
+        "path": 1.1126200361033511e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 209042,
+          "sorted": 650041,
+          "divisor": 59666,
+          "expanded": 57125,
+          "mixed": 144750,
+          "path": 114667
+        },
+        {
+          "sorted": 636209,
+          "divisor": 54209,
+          "expanded": 54042,
+          "mixed": 142417,
+          "path": 114792,
+          "dense": 146792
+        },
+        {
+          "divisor": 53084,
+          "expanded": 54167,
+          "mixed": 141958,
+          "path": 112375,
+          "dense": 144459,
+          "sorted": 665625
+        },
+        {
+          "expanded": 55834,
+          "mixed": 142542,
+          "path": 112708,
+          "dense": 141542,
+          "sorted": 628375,
+          "divisor": 52792
+        },
+        {
+          "mixed": 142083,
+          "path": 112708,
+          "dense": 135292,
+          "sorted": 635917,
+          "divisor": 52250,
+          "expanded": 53166
+        },
+        {
+          "path": 117625,
+          "dense": 134042,
+          "sorted": 621750,
+          "divisor": 51583,
+          "expanded": 54542,
+          "mixed": 141833
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "seed": 1216,
+      "max_abs": {
+        "dense": 1.9868214917728722e-07,
+        "sorted": 7.947285984855057e-08,
+        "divisor": 7.947285984855057e-08,
+        "expanded": 7.947285984855057e-08,
+        "mixed": 7.947285984855057e-08,
+        "path": 7.947285984855057e-08
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 138709,
+          "sorted": 634667,
+          "divisor": 54042,
+          "expanded": 54125,
+          "mixed": 148500,
+          "path": 110667
+        },
+        {
+          "sorted": 632917,
+          "divisor": 51916,
+          "expanded": 53042,
+          "mixed": 152125,
+          "path": 118167,
+          "dense": 139084
+        },
+        {
+          "divisor": 51541,
+          "expanded": 52292,
+          "mixed": 143666,
+          "path": 109667,
+          "dense": 132792,
+          "sorted": 626708
+        },
+        {
+          "expanded": 53584,
+          "mixed": 144000,
+          "path": 113875,
+          "dense": 133708,
+          "sorted": 638375,
+          "divisor": 51375
+        },
+        {
+          "mixed": 144250,
+          "path": 110417,
+          "dense": 132625,
+          "sorted": 619625,
+          "divisor": 52041,
+          "expanded": 55875
+        },
+        {
+          "path": 110750,
+          "dense": 131875,
+          "sorted": 636583,
+          "divisor": 51084,
+          "expanded": 52000,
+          "mixed": 143709
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "seed": 1217,
+      "max_abs": {
+        "dense": 1.3510386143167352e-07,
+        "sorted": 5.563100180516756e-08,
+        "divisor": 5.563100180516756e-08,
+        "expanded": 5.563100180516756e-08,
+        "mixed": 5.563100180516756e-08,
+        "path": 5.563100180516756e-08
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 134750,
+          "sorted": 630292,
+          "divisor": 52792,
+          "expanded": 52875,
+          "mixed": 137541,
+          "path": 110500
+        },
+        {
+          "sorted": 634625,
+          "divisor": 50875,
+          "expanded": 52458,
+          "mixed": 133542,
+          "path": 109708,
+          "dense": 132375
+        },
+        {
+          "divisor": 50375,
+          "expanded": 51125,
+          "mixed": 133084,
+          "path": 109250,
+          "dense": 130917,
+          "sorted": 635084
+        },
+        {
+          "expanded": 53291,
+          "mixed": 133583,
+          "path": 109458,
+          "dense": 133292,
+          "sorted": 617041,
+          "divisor": 50417
+        },
+        {
+          "mixed": 137375,
+          "path": 110250,
+          "dense": 130458,
+          "sorted": 629708,
+          "divisor": 51042,
+          "expanded": 51459
+        },
+        {
+          "path": 109541,
+          "dense": 133083,
+          "sorted": 616334,
+          "divisor": 50541,
+          "expanded": 51584,
+          "mixed": 133500
+        }
+      ]
+    },
+    {
+      "n": 512,
+      "seed": 1215,
+      "max_abs": {
+        "dense": 9.5367431640625e-07,
+        "sorted": 2.2252400722067023e-07,
+        "divisor": 2.2252400722067023e-07,
+        "expanded": 2.2252400722067023e-07,
+        "mixed": 2.2252400722067023e-07,
+        "path": 2.2252400722067023e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 1387084,
+          "sorted": 1390500,
+          "divisor": 99792,
+          "expanded": 110250,
+          "mixed": 447334,
+          "path": 331333
+        },
+        {
+          "sorted": 1382209,
+          "divisor": 95334,
+          "expanded": 96208,
+          "mixed": 447333,
+          "path": 329500,
+          "dense": 1366750
+        },
+        {
+          "divisor": 114250,
+          "expanded": 95209,
+          "mixed": 440916,
+          "path": 329458,
+          "dense": 1339458,
+          "sorted": 1391750
+        },
+        {
+          "expanded": 98833,
+          "mixed": 469625,
+          "path": 329459,
+          "dense": 1329667,
+          "sorted": 1372541,
+          "divisor": 96417
+        },
+        {
+          "mixed": 449667,
+          "path": 344250,
+          "dense": 1277250,
+          "sorted": 1372250,
+          "divisor": 95750,
+          "expanded": 96125
+        },
+        {
+          "path": 330417,
+          "dense": 1313750,
+          "sorted": 1373750,
+          "divisor": 96417,
+          "expanded": 96166,
+          "mixed": 445708
+        }
+      ]
+    },
+    {
+      "n": 512,
+      "seed": 1216,
+      "max_abs": {
+        "dense": 1.0967254637783697e-06,
+        "sorted": 2.225240063324918e-07,
+        "divisor": 2.225240063324918e-07,
+        "expanded": 2.225240063324918e-07,
+        "mixed": 2.225240063324918e-07,
+        "path": 2.225240063324918e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 1396958,
+          "sorted": 1406666,
+          "divisor": 98333,
+          "expanded": 97500,
+          "mixed": 471875,
+          "path": 332667
+        },
+        {
+          "sorted": 1379333,
+          "divisor": 95250,
+          "expanded": 93625,
+          "mixed": 449500,
+          "path": 331875,
+          "dense": 1344250
+        },
+        {
+          "divisor": 93250,
+          "expanded": 93500,
+          "mixed": 454000,
+          "path": 331167,
+          "dense": 1331875,
+          "sorted": 1422917
+        },
+        {
+          "expanded": 95000,
+          "mixed": 453000,
+          "path": 330750,
+          "dense": 1342833,
+          "sorted": 1390750,
+          "divisor": 95125
+        },
+        {
+          "mixed": 472750,
+          "path": 331375,
+          "dense": 1352250,
+          "sorted": 1395917,
+          "divisor": 94958,
+          "expanded": 95125
+        },
+        {
+          "path": 329209,
+          "dense": 1369042,
+          "sorted": 1396708,
+          "divisor": 94084,
+          "expanded": 93917,
+          "mixed": 450500
+        }
+      ]
+    },
+    {
+      "n": 512,
+      "seed": 1217,
+      "max_abs": {
+        "dense": 1.3351440433240214e-06,
+        "sorted": 1.1126200405442432e-07,
+        "divisor": 1.1126200405442432e-07,
+        "expanded": 1.1126200405442432e-07,
+        "mixed": 1.1126200405442432e-07,
+        "path": 1.1126200405442432e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 1287500,
+          "sorted": 1403917,
+          "divisor": 97500,
+          "expanded": 97042,
+          "mixed": 437208,
+          "path": 332041
+        },
+        {
+          "sorted": 1389417,
+          "divisor": 94542,
+          "expanded": 96292,
+          "mixed": 436875,
+          "path": 332750,
+          "dense": 1344375
+        },
+        {
+          "divisor": 93792,
+          "expanded": 93166,
+          "mixed": 437042,
+          "path": 328334,
+          "dense": 1280292,
+          "sorted": 1410708
+        },
+        {
+          "expanded": 106834,
+          "mixed": 439542,
+          "path": 328833,
+          "dense": 1334083,
+          "sorted": 1400959,
+          "divisor": 93500
+        },
+        {
+          "mixed": 454667,
+          "path": 328750,
+          "dense": 1348625,
+          "sorted": 1401625,
+          "divisor": 96375,
+          "expanded": 94833
+        },
+        {
+          "path": 329375,
+          "dense": 1315292,
+          "sorted": 1418916,
+          "divisor": 93209,
+          "expanded": 93708,
+          "mixed": 436583
+        }
+      ]
+    },
+    {
+      "n": 2048,
+      "seed": 1215,
+      "max_abs": {
+        "dense": 5.149841308949021e-06,
+        "sorted": 4.450480162176973e-07,
+        "divisor": 4.450480162176973e-07,
+        "expanded": 4.450480162176973e-07,
+        "mixed": 4.450480162176973e-07,
+        "path": 4.450480162176973e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 20632625,
+          "sorted": 4846125,
+          "divisor": 295959,
+          "expanded": 272042,
+          "mixed": 1697750,
+          "path": 1211625
+        },
+        {
+          "sorted": 4512083,
+          "divisor": 270333,
+          "expanded": 266500,
+          "mixed": 1690333,
+          "path": 1210792,
+          "dense": 20559917
+        },
+        {
+          "divisor": 314625,
+          "expanded": 287750,
+          "mixed": 1716000,
+          "path": 1231417,
+          "dense": 20291291,
+          "sorted": 4674250
+        },
+        {
+          "expanded": 301792,
+          "mixed": 1687459,
+          "path": 1215334,
+          "dense": 20682333,
+          "sorted": 4729417,
+          "divisor": 311917
+        },
+        {
+          "mixed": 1682625,
+          "path": 1228125,
+          "dense": 20261167,
+          "sorted": 4845917,
+          "divisor": 294333,
+          "expanded": 279000
+        },
+        {
+          "path": 1229709,
+          "dense": 20384542,
+          "sorted": 4759459,
+          "divisor": 280250,
+          "expanded": 290750,
+          "mixed": 1716333
+        }
+      ]
+    },
+    {
+      "n": 2048,
+      "seed": 1216,
+      "max_abs": {
+        "dense": 4.514058430160617e-06,
+        "sorted": 4.450480162176973e-07,
+        "divisor": 4.450480162176973e-07,
+        "expanded": 4.450480162176973e-07,
+        "mixed": 4.450480162176973e-07,
+        "path": 4.450480162176973e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 20718291,
+          "sorted": 4495250,
+          "divisor": 337208,
+          "expanded": 277083,
+          "mixed": 1679292,
+          "path": 1248792
+        },
+        {
+          "sorted": 4429791,
+          "divisor": 275458,
+          "expanded": 266417,
+          "mixed": 1710500,
+          "path": 1232250,
+          "dense": 20706417
+        },
+        {
+          "divisor": 312750,
+          "expanded": 272041,
+          "mixed": 1710333,
+          "path": 1257875,
+          "dense": 20265833,
+          "sorted": 4574750
+        },
+        {
+          "expanded": 302000,
+          "mixed": 1675084,
+          "path": 1240042,
+          "dense": 20200000,
+          "sorted": 4547166,
+          "divisor": 286375
+        },
+        {
+          "mixed": 1700042,
+          "path": 1244750,
+          "dense": 20591500,
+          "sorted": 4495584,
+          "divisor": 298500,
+          "expanded": 270042
+        },
+        {
+          "path": 1223916,
+          "dense": 20259708,
+          "sorted": 4490709,
+          "divisor": 282625,
+          "expanded": 278459,
+          "mixed": 1704209
+        }
+      ]
+    },
+    {
+      "n": 2048,
+      "seed": 1217,
+      "max_abs": {
+        "dense": 5.022684733901883e-06,
+        "sorted": 4.450480162176973e-07,
+        "divisor": 4.450480162176973e-07,
+        "expanded": 4.450480162176973e-07,
+        "mixed": 4.450480162176973e-07,
+        "path": 4.450480162176973e-07
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 20522917,
+          "sorted": 4882250,
+          "divisor": 293042,
+          "expanded": 277708,
+          "mixed": 1700792,
+          "path": 1240209
+        },
+        {
+          "sorted": 4639125,
+          "divisor": 268834,
+          "expanded": 272333,
+          "mixed": 1682916,
+          "path": 1222333,
+          "dense": 20266458
+        },
+        {
+          "divisor": 312084,
+          "expanded": 279791,
+          "mixed": 1743625,
+          "path": 1242292,
+          "dense": 20258000,
+          "sorted": 4723000
+        },
+        {
+          "expanded": 290000,
+          "mixed": 1705167,
+          "path": 1240125,
+          "dense": 21274250,
+          "sorted": 4700916,
+          "divisor": 340709
+        },
+        {
+          "mixed": 1716042,
+          "path": 1238542,
+          "dense": 20152583,
+          "sorted": 4701416,
+          "divisor": 322959,
+          "expanded": 288458
+        },
+        {
+          "path": 1258750,
+          "dense": 20374875,
+          "sorted": 4740083,
+          "divisor": 331583,
+          "expanded": 292500,
+          "mixed": 1754166
+        }
+      ]
+    },
+    {
+      "n": 8192,
+      "seed": 1215,
+      "max_abs": {
+        "dense": 1.3605753579781776e-05,
+        "sorted": 1.7801920648707892e-06,
+        "divisor": 1.7801920648707892e-06,
+        "expanded": 1.7801920648707892e-06,
+        "mixed": 1.7801920648707892e-06,
+        "path": 1.7801920648707892e-06
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 217281042,
+          "sorted": 19836917,
+          "divisor": 1118459,
+          "expanded": 1053916,
+          "mixed": 6828917,
+          "path": 5017416
+        },
+        {
+          "sorted": 18763750,
+          "divisor": 1074708,
+          "expanded": 1048334,
+          "mixed": 6794750,
+          "path": 5114750,
+          "dense": 217885667
+        },
+        {
+          "divisor": 1326000,
+          "expanded": 1158125,
+          "mixed": 6707667,
+          "path": 4864625,
+          "dense": 216718958,
+          "sorted": 18245500
+        },
+        {
+          "expanded": 1138542,
+          "mixed": 6634584,
+          "path": 4872750,
+          "dense": 215129791,
+          "sorted": 18354584,
+          "divisor": 1113958
+        },
+        {
+          "mixed": 6640167,
+          "path": 4927292,
+          "dense": 215713542,
+          "sorted": 18270625,
+          "divisor": 1114791,
+          "expanded": 993833
+        },
+        {
+          "path": 4885667,
+          "dense": 214624250,
+          "sorted": 18429334,
+          "divisor": 1109917,
+          "expanded": 1035000,
+          "mixed": 6742458
+        }
+      ]
+    },
+    {
+      "n": 8192,
+      "seed": 1216,
+      "max_abs": {
+        "dense": 1.1062622071733585e-05,
+        "sorted": 1.7801920648707892e-06,
+        "divisor": 1.7801920648707892e-06,
+        "expanded": 1.7801920648707892e-06,
+        "mixed": 1.7801920648707892e-06,
+        "path": 1.7801920648707892e-06
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 220964041,
+          "sorted": 18035708,
+          "divisor": 1114958,
+          "expanded": 996541,
+          "mixed": 6589583,
+          "path": 4788667
+        },
+        {
+          "sorted": 18426750,
+          "divisor": 1018792,
+          "expanded": 1003292,
+          "mixed": 6636125,
+          "path": 4788666,
+          "dense": 218006666
+        },
+        {
+          "divisor": 1062500,
+          "expanded": 1036125,
+          "mixed": 6723083,
+          "path": 4786792,
+          "dense": 218176709,
+          "sorted": 18418000
+        },
+        {
+          "expanded": 1037583,
+          "mixed": 6579083,
+          "path": 4799667,
+          "dense": 222607375,
+          "sorted": 20858334,
+          "divisor": 1224208
+        },
+        {
+          "mixed": 7254708,
+          "path": 5255792,
+          "dense": 218337833,
+          "sorted": 18356333,
+          "divisor": 1154458,
+          "expanded": 1034167
+        },
+        {
+          "path": 4972250,
+          "dense": 215314125,
+          "sorted": 18659542,
+          "divisor": 1206750,
+          "expanded": 1040083,
+          "mixed": 6867875
+        }
+      ]
+    },
+    {
+      "n": 8192,
+      "seed": 1217,
+      "max_abs": {
+        "dense": 1.0426839196497895e-05,
+        "sorted": 1.7801920648707892e-06,
+        "divisor": 1.7801920648707892e-06,
+        "expanded": 1.7801920648707892e-06,
+        "mixed": 1.7801920648707892e-06,
+        "path": 1.7801920648707892e-06
+      },
+      "persistent_bytes": {
+        "sorted": 17408,
+        "divisor": 17408,
+        "expanded": 10240,
+        "mixed": 10240,
+        "path": 10240
+      },
+      "times_ns": [
+        {
+          "dense": 212706750,
+          "sorted": 17738084,
+          "divisor": 1015333,
+          "expanded": 1015708,
+          "mixed": 6587833,
+          "path": 4846750
+        },
+        {
+          "sorted": 18108333,
+          "divisor": 960084,
+          "expanded": 985791,
+          "mixed": 6576167,
+          "path": 4815209,
+          "dense": 213561041
+        },
+        {
+          "divisor": 1102958,
+          "expanded": 1111750,
+          "mixed": 6730542,
+          "path": 4935834,
+          "dense": 213961875,
+          "sorted": 18195500
+        },
+        {
+          "expanded": 1155250,
+          "mixed": 6683250,
+          "path": 4891375,
+          "dense": 215681958,
+          "sorted": 19132833,
+          "divisor": 1156375
+        },
+        {
+          "mixed": 6660166,
+          "path": 4887959,
+          "dense": 220935750,
+          "sorted": 18363791,
+          "divisor": 1152500,
+          "expanded": 999583
+        },
+        {
+          "path": 4890208,
+          "dense": 220454791,
+          "sorted": 18383875,
+          "divisor": 1167208,
+          "expanded": 997541,
+          "mixed": 6746042
+        }
+      ]
+    }
+  ]
+}
