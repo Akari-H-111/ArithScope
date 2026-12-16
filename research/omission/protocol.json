@@ -1,0 +1,17 @@
+{
+ "study":"paired-omission-v1",
+ "status":"exploratory, same single saved Qwen capture as the preceding study",
+ "compute":"Local Apple M2 CPU, one BLAS thread, no Colab upload of private data.",
+ "layers":[0,7,14,21,27],
+ "lengths":[1024,4096,8192,16384],
+ "groups":4,
+ "heads_per_group":7,
+ "width":128,
+ "denominators":[10,100],
+ "arms":["full_keys","8","12"],
+ "inputs":"128-dimensional FP16. Bijective split into a high plane and a conditional low plane. No value summaries.",
+ "bound":"Omitted score upper mass U. Refined score mass Z. Skipped refined value mass D. Require D+(denominator-1)*U/denominator <= Z/denominator.",
+ "selection":"Use shared union of per-query prefix deletions in increasing upper weight order, then recompute refined masses before choosing V. No hidden keys or values enter planning.",
+ "bytes":"Each group reads shared rows once. Count all high-plane bytes, selected low bytes and selected raw V. Also record unique aligned 128-byte lines by plane. Exclude queries, instructions, score tables and intermediates. No timing claims.",
+ "checks":"Reject on any selection bound violation, invalid value query, nonfinite result or normalized FP64 output error above target + 1e-9. Check intervals against every dense score and verify the actually fetched IDs independently."
+}

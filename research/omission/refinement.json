@@ -1,0 +1,6 @@
+{
+ "status":"exploratory after the pilot on the same inputs",
+ "change":"Store a one-byte upper norm per V row, relative to a fixed declared prefix maximum norm. Use the same certified K decision. Use the upper weighted V cost instead of the maximum per-value cost for refined rows. Compare against an equally informed full-key control.",
+ "scope":"Static snapshots per layer, KV group and prefix. No use of later tokens. Rebuilding codes is a setup cost. Include 16 bytes of norm scale and one byte per row, charged as whole lines in the aligned model. Keep all arms.",
+ "check":"Recompute selected ID digests and normalized bounds independently. Reject failures above pilot tolerances."
+}
