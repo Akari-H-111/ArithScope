@@ -7,6 +7,8 @@ the two 2026-10-15 studies carry a `MANIFEST.sha256` that still verifies.
 
 | Directory | What it asked | Outcome |
 |---|---|---|
+| [Arithmetic orders and shared queries](crt_content/) | Can value variance tighten a bound for a rounded query? | Lean inequalities, a local tensor replay and finite checks of mixed-order projections. |
+| [Arithmetic memory with uncertain content](grid_memory/) | How do unknown content weights affect recovery? | Sharp robust error law, optimal writes on a digit grid and integer diagonalization of prime-power towers. |
 | [Full Transformer on CUDA](full_transformer/) | How do arithmetic scans affect end-to-end prefill? | Paired L4 measurements for two model sizes and five lengths, with dense and sorted controls. |
 | [Integer evidence and optimal recovery](integer_evidence/) | How much arithmetic state is needed, and what can a normalized decoder recover? | Written bounds, finite certificates, selected Lean proofs and an exploratory CPU comparison. |
 | [`deltanet_hilbert/2026-10-15/`](deltanet_hilbert/2026-10-15/README.md) | Can exact arithmetic features improve the addressing and evidence handling of a delta-rule memory? | Restoring the constant character turns the T3 simplex comb into orthogonal phase addresses `D_P = 1[P | n]`; an additive count memory on them gives the exact Bayes posterior. Untrained mechanisms only. |
