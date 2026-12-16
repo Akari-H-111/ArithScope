@@ -1,0 +1,11 @@
+{
+ "status":"exploratory",
+ "device":"Local Apple M2 CPU. Colab considered. The saved attention tensors stay offline.",
+ "queries":"One causal snapshot per layer, KV group and length. Input order or stable descending key norm. Build each snapshot without queries.",
+ "layers":[0,7,14,21,27], "lengths":[1024,4096,8192,16384], "heads_per_group":7,
+ "page":16, "denominators":[10,100], "layouts":["input","norm"],
+ "controls":"All raw keys and values. Prior full-prefix scan from the norm-aware high-eight arm.",
+ "independent_reference":"Stable dense FP64 on the original order. Reject nonfinite results or normalised errors beyond the bound plus 1e-9.",
+ "counts":"128-component binary16 keys and values. Internal and page boxes have two FP16 vectors. Aggregates have one FP64 vector. Profile actual row requests, union across heads. No wall-time claims.",
+ "synthetic":"Continuous monotone path, single dominant key, and alternating antipodal keys. Lengths 256..65536 at powers of four. Fixed seven queries, page size and tolerance."
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "n": 255,
+  "rebuilt_last": 1,
+  "rebuilt_total": 1024,
+  "stored": 254,
+  "records": 127,
+  "max_error": 0.002634858688009858
+ },
+ {
+  "n": 256,
+  "rebuilt_last": 256,
+  "rebuilt_total": 1280,
+  "stored": 92,
+  "records": 46,
+  "max_error": 0.003748177069165345
+ },
+ {
+  "n": 511,
+  "rebuilt_last": 1,
+  "rebuilt_total": 2304,
+  "stored": 346,
+  "records": 173,
+  "max_error": 0.0016553685062564553
+ },
+ {
+  "n": 512,
+  "rebuilt_last": 512,
+  "rebuilt_total": 2816,
+  "stored": 104,
+  "records": 52,
+  "max_error": 0.0016419576208612416
+ },
+ {
+  "n": 1023,
+  "rebuilt_last": 1,
+  "rebuilt_total": 5120,
+  "stored": 450,
+  "records": 225,
+  "max_error": 0.0011845036421396938
+ },
+ {
+  "n": 1024,
+  "rebuilt_last": 1024,
+  "rebuilt_total": 6144,
+  "stored": 118,
+  "records": 59,
+  "max_error": 0.0011298693500865228
+ },
+ {
+  "n": 2047,
+  "rebuilt_last": 1,
+  "rebuilt_total": 11264,
+  "stored": 568,
+  "records": 284,
+  "max_error": 0.00038303390660719157
+ },
+ {
+  "n": 2048,
+  "rebuilt_last": 2048,
+  "rebuilt_total": 13312,
+  "stored": 130,
+  "records": 65,
+  "max_error": 0.0004178326806006785
+ },
+ {
+  "n": 4095,
+  "rebuilt_last": 1,
+  "rebuilt_total": 24576,
+  "stored": 698,
+  "records": 349,
+  "max_error": 0.0004581379689574293
+ },
+ {
+  "n": 4096,
+  "rebuilt_last": 4096,
+  "rebuilt_total": 28672,
+  "stored": 144,
+  "records": 72,
+  "max_error": 0.0003670636717308158
+ },
+ {
+  "n": 8191,
+  "rebuilt_last": 1,
+  "rebuilt_total": 53248,
+  "stored": 842,
+  "records": 421,
+  "max_error": 0.00041540017341175204
+ },
+ {
+  "n": 8192,
+  "rebuilt_last": 8192,
+  "rebuilt_total": 61440,
+  "stored": 158,
+  "records": 79,
+  "max_error": 0.0004407945269777778
+ },
+ {
+  "n": 16383,
+  "rebuilt_last": 1,
+  "rebuilt_total": 114688,
+  "stored": 1000,
+  "records": 500,
+  "max_error": 0.00019190184709666586
+ },
+ {
+  "n": 16384,
+  "rebuilt_last": 16384,
+  "rebuilt_total": 131072,
+  "stored": 170,
+  "records": 85,
+  "max_error": 0.00022153622275996397
+ }
+]
