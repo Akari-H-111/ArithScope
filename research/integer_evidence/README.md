@@ -22,7 +22,7 @@ make lint
 | Which windows first attain this error? | [Symmetric offsets](short.json) reach the bound at radius 1,698. [Nonnegative lags](causal.json) reach it at maximum lag 2,644, including zero. Each verifier checks a strict improvement on the previous window using a difference of residue readouts. The two windows allow arbitrary nonnegative masses with positive total. |
 | How small can the state be? | [Width and writes](PAPER.md) for unnormalized sums. The mixed basis is optimal for mean writes among fixed additive encoders of minimum width with linear readout and uniform positions modulo the joint period. [Modular answers](SMITH.md) have a different cost model. |
 | What happens with two kinds of error? | Section 6 of the draft derives a rank bound for the stacked matrices with every shift repeated to the full period. [Rank computations](rank.json) use rational bounds. For mod 2 the minimum rank is 49. At mod 32 it is 80. |
-| Which parts have formal proofs? | [Factor](Factor.lean) covers digit products and causal summation. [Minimax](Minimax.lean) checks the scalar upper bound and an abstract two-point example. [Collision](Collision.lean) verifies both explicit histogram equalities and an abstract fixed-target lower bound. [Axiom output](axioms.txt) lists the checks. The [sharp recovery theorem](SharpRecovery.lean) now includes minimax optimality. The default-bank numeric enclosure, the Smith formula and the minimum-write proof retain separate evidence. |
+| Which parts have formal proofs? | [Factor](Factor.lean) covers digit products and causal summation. [Minimax](Minimax.lean) checks the scalar upper bound and an abstract two-point example. [Collision](Collision.lean) verifies both explicit histogram equalities and an abstract fixed-target lower bound. [Axiom output](axioms.txt) lists the checks. The [sharp recovery theorem](SharpRecovery.lean) now includes minimax optimality. The [fixed-bank Lean proof](FIXED.md) checks the numeric enclosure for all residue observations. The Smith formula and minimum-write theorem have written proofs. |
 
 The rank argument adapts the minor comparison in [Arithmetic tensor geometry, Section 2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex). It uses the singular values of the stacked convolutions and their Smith invariants. The [formalization scope of family 382](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) separates the Comparator statements from the general tensor bounds. This derivation needs no transcendence assumption.
 
@@ -45,6 +45,10 @@ Use Lean and Mathlib v4.33.1 with the Mathlib build on LEAN_PATH. From the repos
     for file in Factor Collision; do
         lean +leanprover/lean4:v4.33.1 -DwarningAsError=true research/integer_evidence/$file.lean || exit 1
     done
+
+## Default bank
+
+[Histogram.lean](Histogram.lean) proves the 18-decimal enclosure for the full residue state. Run `bash research/integer_evidence/check_fixed.sh` with the same Mathlib environment. The [derivation](FIXED.md) distinguishes this certificate from the earlier GPU coefficients.
 
 ## Using the CPU implementation
 
