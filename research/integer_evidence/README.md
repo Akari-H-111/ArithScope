@@ -22,7 +22,7 @@ make lint
 | Which windows first attain this error? | [Symmetric offsets](short.json) reach the bound at radius 1,698. [Nonnegative lags](causal.json) reach it at maximum lag 2,644, including zero. Each verifier checks a strict improvement on the previous window using a difference of residue readouts. The two windows allow arbitrary nonnegative masses with positive total. |
 | How small can the state be? | [Width and writes](PAPER.md) for unnormalized sums. The mixed basis is optimal for mean writes among fixed additive encoders of minimum width with linear readout and uniform positions modulo the joint period. [Modular answers](SMITH.md) have a different cost model. |
 | What happens with two kinds of error? | Section 6 of the draft derives a rank bound for the stacked matrices with every shift repeated to the full period. [Rank computations](rank.json) use rational bounds. For mod 2 the minimum rank is 49. At mod 32 it is 80. |
-| Which parts have formal proofs? | [Factor](Factor.lean) covers digit products and causal summation. [Minimax](Minimax.lean) checks the scalar upper bound and an abstract two-point example. [Collision](Collision.lean) verifies both explicit histogram equalities and an abstract fixed-target lower bound. [Axiom output](axioms.txt) lists the checks. LP optimality, finite interval arithmetic, the Smith formula and the minimum-write proof are outside these Lean declarations. |
+| Which parts have formal proofs? | [Factor](Factor.lean) covers digit products and causal summation. [Minimax](Minimax.lean) checks the scalar upper bound and an abstract two-point example. [Collision](Collision.lean) verifies both explicit histogram equalities and an abstract fixed-target lower bound. [Axiom output](axioms.txt) lists the checks. The [sharp recovery theorem](SharpRecovery.lean) now includes minimax optimality. The [fixed-bank Lean proof](FIXED.md) checks the numeric enclosure for all residue observations. The Smith formula and minimum-write theorem have written proofs. |
 
 The rank argument adapts the minor comparison in [Arithmetic tensor geometry, Section 2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex). It uses the singular values of the stacked convolutions and their Smith invariants. The [formalization scope of family 382](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) separates the Comparator statements from the general tensor bounds. This derivation needs no transcendence assumption.
 
@@ -33,13 +33,22 @@ python -m research.integer_evidence.minimax solve
 python -m research.integer_evidence.causal solve
 ```
 
-With Lean and Mathlib v4.33.1 on the search path, check the three files with warnings treated as errors. To rebuild the paper, run pdfLaTeX twice in this directory.
+## Lean proof of Theorem 1
 
-```sh
-for file in research/integer_evidence/*.lean; do
-    lean +leanprover/lean4:v4.33.1 -DwarningAsError=true "$file" || exit 1
-done
-```
+[Duality](Duality.lean) constructs a best relative approximation and obtains an annihilating functional on the quotient by the scaled row space. [Recovery](Recovery.lean) proves the lower bound for arbitrary decoders of the two observed moments. It also proves the upper bound by applying a norming functional to the vector error. [SharpRecovery](SharpRecovery.lean) combines the results without assuming an optimal approximation or a dual witness.
+
+The sites are finite and nonempty. The real matrix has finitely many rows and their span contains the constant one. Target weights are positive. The values may lie in any nontrivial real normed space. The statement gives a common minimum of achievable uniform errors and relative approximation bounds, and a matching maximum over normalized dual vectors with zero adjoined. This includes the exact recovery case.
+
+Use Lean and Mathlib v4.33.1 with the Mathlib build on LEAN_PATH. From the repository root run the following checks. The script builds dependencies in a fresh temporary directory and prints the [axiom report](recovery_axioms.txt).
+
+    bash research/integer_evidence/check_recovery.sh
+    for file in Factor Collision; do
+        lean +leanprover/lean4:v4.33.1 -DwarningAsError=true research/integer_evidence/$file.lean || exit 1
+    done
+
+## Default bank
+
+[Histogram.lean](Histogram.lean) proves the 18-decimal enclosure for the full residue state. Run `bash research/integer_evidence/check_fixed.sh` with the same Mathlib environment. The [derivation](FIXED.md) distinguishes this certificate from the earlier GPU coefficients.
 
 ## Using the CPU implementation
 
