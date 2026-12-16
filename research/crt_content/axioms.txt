@@ -1,0 +1,7 @@
+'Grid.minimum_writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.arithmetic_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.count_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.image_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.vector_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.tilt_error' depends on axioms: [propext, Classical.choice, Quot.sound]

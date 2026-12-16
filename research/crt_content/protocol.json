@@ -1,0 +1,10 @@
+{
+ "study":"shared_query_20261216", "status":"exploratory",
+ "backend":"Local Apple M2 CPU, NumPy float64. Colab considered. The existing capture stays private.",
+ "layers":[0,7,14,21,27], "lengths":[1024,4096,8192,16384],
+ "heads":28, "kv_heads":4, "width":128, "retained_fraction_bits":[4,8],
+ "query":"Round each nonzero coordinate to nearest even on a power-of-two grid retaining the indicated fractional bits in its normalized significand.",
+ "weights":"Exact stored FP16 keys and values promoted to FP64. Use a stable softmax of the dot product divided by sqrt(128).",
+ "comparison":"Center keys by the prefix mean. Bound diameter by twice maximum centered radius. Compare with the uncentered bound and with actual residual score range. Compute exact pairwise diameter numerically at 1024 only. Normalize values by largest row norm.",
+ "checks":"Reject wrong input digest, nonfinite numbers, broken range ordering or bound violations above 1e-10. Report losses from shrinkage. No timing claims."
+}

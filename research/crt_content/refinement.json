@@ -1,0 +1,6 @@
+{
+ "status":"post-hoc on same capture after pilot",
+ "gate":"If sigma times sinh(B/2) is at most tanh(B/2), use the unscaled mean. Otherwise retain the scaled mean. B is the center bound on score span. Compute the squared-weight-free value variance about the coarse mean. Check that the chosen radius is no greater than the pilot and dominates observed error within 1e-10.",
+ "cost":"Precompute one squared norm per value. Accumulate one extra scalar under coarse probabilities. No claim of speed.",
+ "negative_control":"Record counts of larger observed error than unscaled and scaled methods separately."
+}
