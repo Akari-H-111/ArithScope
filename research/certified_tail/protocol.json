@@ -1,0 +1,11 @@
+{
+ "status":"Development experiment. Two fixed repository texts. No task accuracy claim.",
+ "model":"bigscience/bloom-560m",
+ "revision":"ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971",
+ "files":{"config.json":"5a255f97efaea3c0dabef5e743d2dd969cf1f733a9c5fd6ef41a42c1aae822e9","tokenizer.json":"3fa39cd4b1500feb205bcce3b9703a4373414cafe4970e0657b413f7ddd2a9d3","model.safetensors":"a8702498162c95d68d2724e7f333c83d7be08de81cfc091455c38730682116d3"},
+ "inputs":{"math":{"file":"docs/MATH.md","sha256":"b09a1847db37d1c8b381b168a2c77620bbc0910e0bb6be0fae0755a41c110ce1"},"readme":{"file":"README.md","sha256":"1e3ca3840185be57b4342d201a1897a2e6e7f50155fc7088fd59fd265beac6de"}},
+ "lengths":[512,1024,2048,4096,8192],
+ "denominators":[10,100],
+ "design":"One decode step at each length. All 24 blocks and 16 heads. Use the same frozen dense history for each arm. Report errors using each arm's own queries. Check final logits against the library.",
+ "device":"Local Apple M2 CPU. Colab considered. The target is logical reads on pinned weights and a private capture. Four PyTorch threads, FP32 model with FP64 reference."
+}

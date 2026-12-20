@@ -1,0 +1,7 @@
+'CertifiedTail.tail_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.truncation_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.certified_tail_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.alibi_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.geometric_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTail.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]

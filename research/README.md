@@ -7,6 +7,7 @@ the two 2026-10-15 studies carry a `MANIFEST.sha256` that still verifies.
 
 | Directory | What it asked | Outcome |
 |---|---|---|
+| [Certified decoding on pretrained Transformers](certified_tail/) | When can an entire model skip cache rows? | A uniform window with positive distance penalties, full BLOOM decode steps and a Qwen test with shared keys. |
 | [Smith profiles and attention without a prefix scan](sublinear/) | Can queries skip key summaries? | Lean proof of the local Smith formula, a rank index for low dimensions and two failed shortcuts on Qwen. |
 | [Key and value omission](omission/) | Can a query skip suffixes and values before full reads? | Two-stage fetches, Lean bounds, a Qwen replay and concrete CRT proofs. |
 | [Arithmetic orders and shared queries](crt_content/) | Can value variance tighten a bound for a rounded query? | Lean inequalities, a local tensor replay and finite checks of mixed-order projections. |
