@@ -1,0 +1,10 @@
+{
+ "status":"Post-hoc after the negative Qwen box-tree replay",
+ "study":"Exact rational point location on static keys. Read first and last scores and a vector sum per geometric rank interval. The index computes endpoint scores as rationals. Exponentiation and reference softmax use FP64.",
+ "scope":"Fixed effective query dimension. Track every cell and construction limit. No general high-dimensional speed claim.",
+ "dimensions":[1,2,3],
+ "eps_denominators":[10,100],
+ "reference":"Dense stable softmax. Check all observed errors relative to max value norm within the dynamic bound plus 1e-9, including ties and reversed directions.",
+ "capture":"For length n use a ray from the probe at n-1024. Project the current query onto it, test against the dense projected query, and separately evaluate the true unprojected query. Use a sufficient residual norm gate or dense fallback. Exclude the first probe which lacks a predecessor.",
+ "selection":"All five layers and 28 heads. No fitting. Past query vectors and current prefix keys only during index construction. Count stored ray summaries separately per head."
+}
