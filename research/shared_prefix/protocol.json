@@ -1,0 +1,14 @@
+{
+  "study": "shared_prefix_20261220",
+  "status": "Exploratory. The single-token edit and final-token change use two fixed branches. The first 1024-token probe informed the method.",
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "prefix": "docs/MATH.md",
+  "lengths": [1024,4096,8192,16384],
+  "chunk": 256,
+  "suffix_length": 28,
+  "arms": [["edit",0,10],["edit",8,10],["edit",32,10],["edit",32,100],["edit",128,100],["change",32,100]],
+  "reference": "Original MLX dense logits and a separate FP64 attention calculation for each arm using that arm's own current queries and newly projected KV.",
+  "count": "FP16 K and V, FP64 summary. Charge each group the full summary, exact suffix and one complete raw prefix on fallback. Count preprocessing separately.",
+  "hardware": "Local Apple M2, MLX Metal for Qwen projections and prefill, NumPy on CPU for moment calculation and attention. Colab considered. Local weights and activations stay offline."
+}

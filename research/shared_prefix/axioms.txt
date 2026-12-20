@@ -1,0 +1,7 @@
+'SharedPrefix.reuse_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.ratio_le_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.reuse_error_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.prefix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPrefix.uniform_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
