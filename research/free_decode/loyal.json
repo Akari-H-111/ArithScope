@@ -1,0 +1,60 @@
+{
+  "binary": "f167bb2a28486d7bde98f7bdc3a8a05af267625b65a810a52c583eb89aac7d60",
+  "cpp": "1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c",
+  "elapsed_s": 442.36,
+  "gpu": "NVIDIA L4",
+  "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+  "patch": "ca5c760cb0879a83279f9d0675892b1b8b9e0f7b62a736bb960a87f8784c39b6",
+  "revision": "5a1e0aadca6e25468146e0ef18e1f191102de693",
+  "setup_s": 425.1,
+  "tests": [
+    {
+      "match": true,
+      "metrics": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "main: decoded 3 tokens in 1.03 s, speed: 2.92 t/s",
+        "llama_perf_context_print: prompt eval time =     845.50 ms /    41 tokens (   20.62 ms per token,    48.49 tokens per second)",
+        "llama_perf_context_print:        eval time =     177.43 ms /     3 runs   (   59.14 ms per token,    16.91 tokens per second)"
+      ],
+      "offload": [
+        "66",
+        "66"
+      ],
+      "output_sha256": "0debc05369e59b38c70f7f3acade35ad350bda743b0dc0273d72efcf4df29135",
+      "repeats": 0
+    },
+    {
+      "match": true,
+      "metrics": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "main: decoded 3 tokens in 2.05 s, speed: 1.46 t/s",
+        "llama_perf_context_print: prompt eval time =    1868.59 ms /   553 tokens (    3.38 ms per token,   295.94 tokens per second)",
+        "llama_perf_context_print:        eval time =     180.87 ms /     3 runs   (   60.29 ms per token,    16.59 tokens per second)"
+      ],
+      "offload": [
+        "66",
+        "66"
+      ],
+      "output_sha256": "0debc05369e59b38c70f7f3acade35ad350bda743b0dc0273d72efcf4df29135",
+      "repeats": 64
+    },
+    {
+      "match": true,
+      "metrics": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "main: decoded 3 tokens in 5.51 s, speed: 0.54 t/s",
+        "llama_perf_context_print: prompt eval time =    5321.15 ms /  2089 tokens (    2.55 ms per token,   392.58 tokens per second)",
+        "llama_perf_context_print:        eval time =     187.78 ms /     3 runs   (   62.59 ms per token,    15.98 tokens per second)"
+      ],
+      "offload": [
+        "66",
+        "66"
+      ],
+      "output_sha256": "0debc05369e59b38c70f7f3acade35ad350bda743b0dc0273d72efcf4df29135",
+      "repeats": 256
+    }
+  ],
+  "torch": "2.14.1+cu130",
+  "vram": 23659151360,
+  "weights": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079"
+}

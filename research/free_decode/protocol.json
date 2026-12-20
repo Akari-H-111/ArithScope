@@ -1,0 +1,44 @@
+{
+  "status": "Exploratory development. Greedy next-token decisions without teacher forcing. No task score or speed gate.",
+  "prefix": "docs/MATH.md tokenized without added tokens. Frozen post-RoPE K and V from research/shared_prefix/capture.py. No earlier branch queries.",
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "source_lengths": [
+    1024,
+    4096,
+    16384
+  ],
+  "outputs": 32,
+  "stops": [
+    151643,
+    151645
+  ],
+  "cases": [
+    "repeat",
+    "copy",
+    "explain"
+  ],
+  "groups_per_position": 112,
+  "bytes_per_pair": 512,
+  "seed": 1051,
+  "environment": "Apple M2. MLX on Metal for model weights, native reference and prompt prefill. CPU NumPy FP64 for the custom attention. Colab reserved for public Loyal CUDA. Private caches stay local.",
+  "accounting": "Logical KV pairs read at the attention boundary. One fetch per historical page per group and verification round. Charge draft reads, rejected work, displaced rows moved to the reservoir and newly committed rows copied into the sketch separately. Exclude startup, weights, interpreter overhead, internal temporaries and physical cache lines.",
+  "capture_sha256": {
+    "keys.npy": "4f90ef96b25cf0f062cb51cd7cdaf65316359dae2752889cf1d973aa0fa5e0c1",
+    "values.npy": "998871517012835900040c07d7d73ac5948f4ded17ccfc8e619365c551d71d3f"
+  },
+  "turnover": {
+    "source_length": 1024,
+    "limit": 128,
+    "cases": [
+      "repeat",
+      "explain"
+    ],
+    "seeds": [
+      1051,
+      1052,
+      1053
+    ],
+    "status": "Post-hoc. Probe displacement of generated rows beyond the recent window."
+  }
+}
