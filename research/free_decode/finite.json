@@ -1,0 +1,9 @@
+{
+  "slots": 2,
+  "horizon": 7,
+  "transitions": 436,
+  "paths": 2520,
+  "second_moment": "70/3",
+  "bound": "50",
+  "max_error": "10"
+}

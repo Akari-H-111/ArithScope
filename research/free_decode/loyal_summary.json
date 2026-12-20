@@ -1,0 +1,38 @@
+[
+  {
+    "prefill": {
+      "count": 41,
+      "ms": 845.5,
+      "tokens_per_s": 48.49
+    },
+    "decode": {
+      "count": 3,
+      "ms": 177.43,
+      "tokens_per_s": 16.91
+    }
+  },
+  {
+    "prefill": {
+      "count": 553,
+      "ms": 1868.59,
+      "tokens_per_s": 295.94
+    },
+    "decode": {
+      "count": 3,
+      "ms": 180.87,
+      "tokens_per_s": 16.59
+    }
+  },
+  {
+    "prefill": {
+      "count": 2089,
+      "ms": 5321.15,
+      "tokens_per_s": 392.58
+    },
+    "decode": {
+      "count": 3,
+      "ms": 187.78,
+      "tokens_per_s": 15.98
+    }
+  }
+]
