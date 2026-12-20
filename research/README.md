@@ -7,6 +7,7 @@ the two 2026-10-15 studies carry a `MANIFEST.sha256` that still verifies.
 
 | Directory | What it asked | Outcome |
 |---|---|---|
+| [Qwen branch reuse](shared_prefix/) | Can every head skip the same prefix without distance decay? | Signed Taylor bounds, compressed moments, isolated final-token decodes and fallback tests. |
 | [Certified decoding on pretrained Transformers](certified_tail/) | When can an entire model skip cache rows? | A uniform window with positive distance penalties, full BLOOM decode steps and a Qwen test with shared keys. |
 | [Smith profiles and attention without a prefix scan](sublinear/) | Can queries skip key summaries? | Lean proof of the local Smith formula, a rank index for low dimensions and two failed shortcuts on Qwen. |
 | [Key and value omission](omission/) | Can a query skip suffixes and values before full reads? | Two-stage fetches, Lean bounds, a Qwen replay and concrete CRT proofs. |

@@ -1,0 +1,15 @@
+{
+  "revision": "5a1e0aadca6e25468146e0ef18e1f191102de693",
+  "header": "650e8a2433091da568bbff4ef9d04bea6f8cb9815e84e7700122f26b523c7e92",
+  "architecture": "qwen35",
+  "main": 64,
+  "full": 16,
+  "heads": 24,
+  "kv_heads": 4,
+  "width": 256,
+  "value_width": 256,
+  "rotary": 64,
+  "fp16_kv_bytes_per_token": 65536,
+  "fp16_kv_bytes_at_capacity": 17179869184,
+  "context": 262144
+}
